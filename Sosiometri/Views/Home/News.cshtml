@@ -1,0 +1,15 @@
+﻿@model Sosiometri.Models.t_news
+
+@{
+    ViewBag.Title = "News";    
+}
+
+
+@if (Model != null)
+{
+    <div class="container">
+        <h2>@Model.title</h2>
+        <h5>@string.Format("{0: ddd, dd MMMM yyyy HH:mm:ss }", Model.created_date)</h5>
+        <p><span style="white-space: pre-line">@Html.Raw(string.Format("{0}", Model.content)) </span></p>
+    </div>
+}

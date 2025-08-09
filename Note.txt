@@ -1,0 +1,5 @@
+Untuk testing login, buka file :
+D:\Works\PT Pilar Cipta Solusi Integratika\Sosiometri_2018_10_13\Sosiometri\trunk\test\Test.sln
+lalu jalankan.
+
+kemudian jalankan applikasi sosiometri, dan debuglah.

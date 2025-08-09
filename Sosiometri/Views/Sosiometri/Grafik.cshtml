@@ -1,0 +1,79 @@
+﻿@model IEnumerable<Sosiometri.ViewModels.PesertaAngkatan>
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Grafik</title>
+    @Styles.Render("~/Content/AdminCss")
+</head>
+<body>
+
+    <div class="box-header with-border">
+        <h3 class="box-title">Data Kelompok</h3>
+      @*  <div style="float: right">
+            @using (Html.BeginForm("Export", "Sosiometri", FormMethod.Post))
+            {
+                <input id="hdnHtml" type="hidden" name="hdnHtml" value="&nbsp;" />
+                <button id="idExport" name="Command" value="export" style="float: right" class="btn btn-success" data-toggle="tooltip" title="Print to PDF"><i class="fa fa-cog fa-fw"></i>&nbsp;&nbsp;Print</button>
+            }
+        </div>*@
+
+        <a href="@Url.Action("Print", "Sosiometri")"><i class="fa fa-caret-right"></i>Peserta</a>
+    </div>
+    <div id="formHorizontal" class="form-horizontal">
+        <!-- LINE CHART -->
+        <div class="box box-info">
+            <div class="box-header with-border">
+                <h3 class="box-title">Jumlah Peserta</h3>
+
+                <div class="box-tools pull-right">
+                    <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                        <i class="fa fa-minus"></i>
+                    </button>
+                    <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                </div>
+            </div>
+            <div class="box-body chart-responsive">
+                <div class="chart" id="line-chart" style="height: 300px;"></div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+    </div>
+    <!-- /.box -->
+</body>
+
+@Scripts.Render("~/Content/AdminJs")
+<script>
+    $("#idExport").click(function () {
+        //alert($("#formHorizontal").html());
+        window.print();
+        var html ="<html>" + $("html").html() + "</html>";
+        $("input[name='hdnHtml']").val(html);
+    });
+</script>
+
+<script type="text/javascript">
+    var lines = [];
+    @foreach (var item in Model)
+    {
+        @:lines.push({y: "@string.Format("{0:yyyy}-{1}", item.Periode, item.NamaAngkatan)", item1: @item.JumlahPeserta });
+    }
+
+    // LINE CHART
+    var line = new Morris.Line({
+        element: 'line-chart',
+        resize: true,
+        data: lines,
+        xkey: 'y',
+        ykeys: ['item1'],
+        labels: ['Jumlah Peserta'],
+        lineColors: ['#3c8dbc'],
+        hideHover: 'auto'
+    });
+</script>
+
+</html>

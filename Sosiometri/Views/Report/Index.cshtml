@@ -1,0 +1,19 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<div class="row">
+    <div class="col-md-4">
+        <h3>Customers Report</h3>
+    </div>
+</div>
+<hr />
+
+<div class="row" id="divReport">
+
+    <iframe id="reportFrame" width="100%" height="800px" scrolling="no" frameborder="0" src="../Reports/Report.aspx" allowfullscreen></iframe>
+</div>
+<!-- /.content -->
+@section Scripts
+{
+}

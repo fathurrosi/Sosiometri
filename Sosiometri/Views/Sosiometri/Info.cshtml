@@ -1,0 +1,13 @@
+﻿@model Sosiometri.Models.t_participant
+
+@{
+    ViewBag.Title = "Information";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="container">
+    <h2>Hallo @( Model.gender == "LAKI-LAKI" ? "Bapak " : Model.gender == "PEREMPUAN" ? "Ibu " : "")   @Model.participant_name</h2>
+    <h2>@ViewBag.Message</h2>
+</div>
+

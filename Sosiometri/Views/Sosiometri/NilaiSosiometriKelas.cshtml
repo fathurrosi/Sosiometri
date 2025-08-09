@@ -1,0 +1,115 @@
+﻿@model Sosiometri.ViewModels.NilaiSosiometri
+@{
+    ViewBag.Title = "Laporan Nilai";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    List<SelectListItem> liKelompok = new List<SelectListItem>();
+    foreach (var item in Model.KelompokList)
+    {
+        liKelompok.Add(new SelectListItem() { Text = item.nama, Value = item.id.ToString(), Selected = Model.UnsurId == item.id });
+    }
+    liKelompok.Insert(0, new SelectListItem { Text = "[Semua]", Value = "0" });
+
+}
+
+
+
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>Data Nilai Sosiometri Kelas/Kelompok Peserta</h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-dashboard"></i>Home</a></li>
+        <li><a href="@Url.Action("Angkatan")">Angkatan</a></li>
+        <li class="active">Nilai</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content">
+    <!-- Default box -->
+    <div class="box">
+        <div class="box-header with-border">
+            <h3 class="box-title">Data Nilai Sosiometri Kelas/Kelompok Peserta</h3>
+        </div>
+        <div class="box-body">
+            <div class="row m-b-sm">
+                <div class="col-sm-12">
+                    @using (Html.BeginForm(null, null, new { angkatanId = @ViewBag.angkatan.id }, FormMethod.Post, new { id = "submitForm", @class = "form-horizontal" }))
+                    {
+                        <table class="table">
+                            <tr>
+                                <td style="width: 150px; border: none">Angkatan </td>
+                                <td style="width: 20px; border: none">:</td>
+                                <td style="border: none">@ViewBag.angkatan.nama</td>
+                            </tr>
+                            <tr>
+                                <td style="border: none">Periode</td>
+                                <td style="border: none">:</td>
+                                <td style="border: none">@string.Format("{0:d MMM yyyy} - {1:d MMM yyyy}", ViewBag.angkatan.periode_mulai, ViewBag.angkatan.periode_selesai)</td>
+                            </tr>
+                            <tr>
+                                <td style="border: none">Kelompok</td>
+                                <td style="border: none">:</td>
+                                <td style="border: none">
+
+                                    @Html.DropDownListFor(model => model.KelompokId, liKelompok, null, new { @class = "form-control", @style = "width: 250px;" })
+
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="border: none"></td>
+                                <td style="border: none"></td>
+                                <td style="border: none">
+                                    <button id="idCari" name="Command" value="cari" class="btn btn-success"><i class="fa fa-search"></i>&nbsp;&nbsp;Cari</button>
+                                    <button id="idHitung" name="Command" value="hitung" class="btn btn-success" style="float: right" data-toggle="tooltip" title="Generate nilai setelah peserta sudah menjawab semua dan nilai belum muncul"><i class="fa fa-cog fa-fw"></i>&nbsp;&nbsp;Generate</button>
+                                </td>
+                            </tr>
+                        </table>
+                    }
+                </div>
+            </div>
+            <div class="form-horizontal">
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <table id="nilaidatatable" class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Nama Peserta</th>
+                                    <th>Nilai</th>
+                                    @if (Model.KelompokId == 0)
+                                    { 
+                                        <th>Kelompok</th>
+                                    }
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (Sosiometri.ViewModels.NilaiPeserta nilai in Model.NilaiPesertaList)
+                                {                                    
+                                    <tr>
+                                        <td>
+                                            @nilai.NamaPeserta
+                                        </td>
+                                        <td>
+                                            @nilai.ToString()
+                                        </td>
+                                        @if (Model.KelompokId == 0)
+                                        { 
+                                            <td>@nilai.NamaKelompok</td>
+                                        }
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!-- /.box-body -->
+    </div>
+    <!-- /.box -->
+</section>
+<!-- /.content -->

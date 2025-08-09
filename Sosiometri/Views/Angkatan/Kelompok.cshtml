@@ -1,0 +1,76 @@
+﻿@model IEnumerable<Sosiometri.Models.t_kelompok>
+
+@{
+    ViewBag.Title = "Kelompok";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>Data Kelompok</h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
+        <li><a href="@Url.Action("Index")">Angkatan</a></li>
+        <li><a href="@Url.Action("Kelas", new { angkatanId=@ViewBag.kelas.t_angkatan.id })">Kelas</a></li>
+        <li class="active">Kelompok</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content">
+    <!-- Default box -->
+    <div class="box">
+        <div class="box-header with-border">
+            <h3 class="box-title">Data Kelompok</h3>
+        </div>
+        <div class="box-body">
+            <div class="row m-b-sm">
+                <div class="col-sm-12">                    
+                    <table class="table table-bordered table-striped">
+                        <tr>
+                            <td>Angkatan :</td>
+                            <td>@ViewBag.kelas.t_angkatan.nama</td>
+                        </tr>
+                        <tr>
+                            <td>Kelas :</td>
+                            <td>@ViewBag.kelas.nama</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <p>
+                        <a style="color:green;" href="@Url.Action("KelompokCreate", new { kelasId=ViewBag.kelas.id })"><i class="fa fa-plus"></i> Tambah</a>
+                    </p>
+                    <table id="mydatatable" class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.nama)
+                                </th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model) {
+                                <tr>
+                                    <td>
+                                        <a style="color:blue;" href="@Url.Action("Peserta", new { kelompokId=item.id })">@item.nama</a>
+                                    </td>
+                                    <td>
+                                        <a style="color:green;" href="@Url.Action("KelompokEdit", new { kelasId=ViewBag.kelas.id, id=item.id })"><i class="fa fa-pencil"></i></a>&nbsp;&nbsp;
+                                        <a style="color:red;" href="@Url.Action("KelompokDelete", new { kelasId=ViewBag.kelas.id, id=item.id })"><i class="fa fa-remove"></i></a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!-- /.box-body -->
+    </div>
+    <!-- /.box -->
+</section>
+<!-- /.content -->

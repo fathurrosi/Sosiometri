@@ -1,0 +1,209 @@
+﻿@if (Sosiometri.Util.Utilities.GetCurrentUsername().Length == 0)
+{
+    //Do what you want 
+    Response.Redirect(Url.Action("Login", "User"));
+}
+
+
+@model Sosiometri.ViewModels.LembarSosiometri
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    
+}
+
+<div class="jumbotron">
+    <div class="container">
+        <div class="row" style="text-align: center; vertical-align: middle">
+            <p>
+                PETUNJUK PENGISIAN
+            </p>
+        </div>
+        <div class="row" style="text-align: justify; vertical-align: middle">
+            <p>
+                Pada halaman ini terdapat pernyataan yang terbagi menjadi tiga aspek dengan lima pilihan jawaban. Bacalah pernyataan dengan sebaik-baiknya. Berdasarkan pengalaman Bapak/Ibu berikan penilaian terhadap rekan anda seobjektif mungkin dengan memberikan tanda bulat (tick) pada kolom yang telah disediakan dengan pilihan jawaban sebagai berikut : 
+            <br />
+                1 = Tidak Baik
+               &nbsp;&nbsp;&nbsp;
+                2 = Kurang Baik
+               &nbsp;&nbsp;&nbsp;
+                3 = Cukup Baik
+                &nbsp;&nbsp;&nbsp;
+                4 = Baik
+                &nbsp;&nbsp;&nbsp;
+                5 = Sangat Baik
+                &nbsp;&nbsp;&nbsp;
+                
+            </p>
+        </div>
+        <div>
+        </div>
+
+        <table style="width: 100%; border: 1px solid black;">
+
+            <thead>
+                <tr>
+                    <th style="text-align: left; vertical-align: top; border: 1px solid black; padding-left: 5px; padding-right: 5px;">&nbsp;</th>
+                    @{  
+                        List<string> points = Model.SubUnsurList.OrderBy(t => t.nama).Select(t => t.nama).Distinct().ToList();
+                        foreach (string point in points)
+                        {
+                        <th style="text-align: left; vertical-align: top; border: 1px solid black; padding-left: 5px; padding-right: 5px;">@point</th>
+                        }
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 1; i <= Model.UnsurList.Count; i++)
+                {
+                    <tr>
+                        <th style="text-align: left; vertical-align: top; border: 1px solid black; padding-left: 5px; padding-right: 5px;">@Html.Raw(string.Format("{0}", Model.UnsurList[i - 1].nama))</th>
+                        @foreach (string point in points)
+                        {
+                            string desc = Model.SubUnsurList.Where(t => t.id_unsur.Value == Model.UnsurList[i - 1].id && t.nama == point).Select(t => t.deskripsi).FirstOrDefault();
+                            
+                            <td style="text-align: left; vertical-align: top; border: 1px solid black; padding-left: 5px; padding-right: 5px;"><span style="white-space: pre-line">@desc</span></td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<div class="container">
+
+    <div class="row" style="text-align: center; vertical-align: middle; font-size: large;">
+
+        <!-- Example row of columns -->
+        <p>
+            <b>LEMBAGA KETAHANAN NASIONAL REPUBLIK INDONESIA<br />
+                DEPUTI BIDANG PENDIDIKAN PIMPINAN TINGKAT NASIONAL<br />
+                LEMBAR SOSIOMETRI<br />
+                <br />
+                <br />
+            </b>
+        </p>
+    </div>
+    <div class="row" style="text-align: left; vertical-align: middle; font-size: large;">
+
+        @(Model.Kelompok.tipe_kelompok == 3 ? string.Format("Kelas : {0}", Model.Kelompok.nama) : string.Format("Kelompok : {0}", Model.Kelompok.nama))
+        <br />
+        @( string.Format("Materi : {0}", Model.Ujian.t_materi.nama))
+        <br />
+        @((Model.Ujian != null) ? string.Format("Durasi : {0:d MMM yyyy HH:mm:ss} - {1:d MMM yyyy HH:mm:ss}", Model.Ujian.mulai, Model.Ujian.selesai) : "Durasi :")
+        <br />
+        <br />
+
+    </div>
+    <div class="row" style="text-align: left; vertical-align: middle; font-size: large;">
+        Pilihlah pada setiap aspek yang dinilai *)
+    </div>
+    <div class="row">
+        @using (Html.BeginForm(null, null, new { angkatanId = @ViewBag.angkatan.id }, FormMethod.Post, new { @class = "form-horizontal" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true)
+                    
+            <table id="mydatatablecb" class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th rowspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black;">No</th>
+                        <th rowspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black;">Nama </th>
+                        <th rowspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black;">V<br />
+                            A<br />
+                            R</th>
+                        @foreach (var unsur in Model.UnsurList)
+                        {
+                            <th colspan="5" style="text-align: center; vertical-align: middle; border: 1px solid black;">
+                                @Html.DisplayFor(modelItem => unsur.nama)</th>
+                        }
+                    </tr>
+                    <tr>
+                        @for (int i = 0; i < Model.UnsurList.Count; i++)
+                        {
+                            <th style="text-align: center; vertical-align: middle; border-bottom: 1px solid black;">1</th>
+                            <th style="text-align: center; vertical-align: middle; border-bottom: 1px solid black;">2</th>
+                            <th style="text-align: center; vertical-align: middle; border-bottom: 1px solid black;">3</th>
+                            <th style="text-align: center; vertical-align: middle; border-bottom: 1px solid black;">4</th>
+                            <th style="text-align: center; vertical-align: middle; border-bottom: 1px solid black; border-right: 1px solid black;">5</th>
+                        }
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var peserta in Model.ParticipantScoreList)
+                    {
+                        int index = 0;
+                        foreach (var subName in peserta.SubUnsurGroupList)
+                        {
+                            if (index == 0)
+                            {
+                             
+                        <tr>
+                            <td style="border: 1px solid black;" rowspan="@peserta.SubUnsurGroupList.Count" >@Html.DisplayFor(modelItem => peserta.Index)</td>
+                            <td style="border: 1px solid black;" rowspan="@peserta.SubUnsurGroupList.Count" >@Html.DisplayFor(modelItem => peserta.PaticipantName)</td>
+                            <td style="text-align: center; vertical-align: middle; border-right: 1px solid black;">@Html.DisplayFor(modelItem => subName)</td>
+                            @foreach (var unsur in Model.UnsurList)
+                            {
+
+                                int id_sub_unsur = Model.SubUnsurList.Where(t => t.id_unsur == unsur.id && t.nama == subName).Select(t => t.id).SingleOrDefault();
+                                <td style="text-align: center; vertical-align: middle">@Html.RadioButton(string.Format("{0}_{1}_{2}_{3}", peserta.ParticipantId, subName, unsur.id, id_sub_unsur), 1, peserta.JawabanList.Where(t => t.id_unsur == unsur.id && t.id_participant == peserta.ParticipantId && t.id_sub_unsur == id_sub_unsur && t.nilai == 1).Count() > 0)</td>
+                                <td style="text-align: center; vertical-align: middle">@Html.RadioButton(string.Format("{0}_{1}_{2}_{3}", peserta.ParticipantId, subName, unsur.id, id_sub_unsur), 2, peserta.JawabanList.Where(t => t.id_unsur == unsur.id && t.id_participant == peserta.ParticipantId && t.id_sub_unsur == id_sub_unsur && t.nilai == 2).Count() > 0)</td>
+                                <td style="text-align: center; vertical-align: middle">@Html.RadioButton(string.Format("{0}_{1}_{2}_{3}", peserta.ParticipantId, subName, unsur.id, id_sub_unsur), 3, peserta.JawabanList.Where(t => t.id_unsur == unsur.id && t.id_participant == peserta.ParticipantId && t.id_sub_unsur == id_sub_unsur && t.nilai == 3).Count() > 0)</td>
+                                <td style="text-align: center; vertical-align: middle">@Html.RadioButton(string.Format("{0}_{1}_{2}_{3}", peserta.ParticipantId, subName, unsur.id, id_sub_unsur), 4, peserta.JawabanList.Where(t => t.id_unsur == unsur.id && t.id_participant == peserta.ParticipantId && t.id_sub_unsur == id_sub_unsur && t.nilai == 4).Count() > 0)</td>
+                                <td style="text-align: center; vertical-align: middle; border-right: 1px solid black;">@Html.RadioButton(string.Format("{0}_{1}_{2}_{3}", peserta.ParticipantId, subName, unsur.id, id_sub_unsur), 5, peserta.JawabanList.Where(t => t.id_unsur == unsur.id && t.id_participant == peserta.ParticipantId && t.id_sub_unsur == id_sub_unsur && t.nilai == 5).Count() > 0)</td>
+                            }
+                        </tr>
+                            }
+                            else if (index == peserta.SubUnsurGroupList.Count - 1)
+                            {
+                        <tr>
+                            <td style="text-align: center; vertical-align: middle; border-bottom: 1px solid black; border-right: 1px solid black;">@Html.DisplayFor(modelItem => subName)</td>
+
+                            @foreach (var unsur in Model.UnsurList)
+                            {
+                                int id_sub_unsur = Model.SubUnsurList.Where(t => t.id_unsur == unsur.id && t.nama == subName).Select(t => t.id).SingleOrDefault();
+                                <td style="text-align: center; vertical-align: middle; border-bottom: 1px solid black;">@Html.RadioButton(string.Format("{0}_{1}_{2}_{3}", peserta.ParticipantId, subName, unsur.id, id_sub_unsur), 1, peserta.JawabanList.Where(t => t.id_unsur == unsur.id && t.id_participant == peserta.ParticipantId && t.id_sub_unsur == id_sub_unsur && t.nilai == 1).Count() > 0)</td>
+                                <td style="text-align: center; vertical-align: middle; border-bottom: 1px solid black;">@Html.RadioButton(string.Format("{0}_{1}_{2}_{3}", peserta.ParticipantId, subName, unsur.id, id_sub_unsur), 2, peserta.JawabanList.Where(t => t.id_unsur == unsur.id && t.id_participant == peserta.ParticipantId && t.id_sub_unsur == id_sub_unsur && t.nilai == 2).Count() > 0)</td>
+                                <td style="text-align: center; vertical-align: middle; border-bottom: 1px solid black;">@Html.RadioButton(string.Format("{0}_{1}_{2}_{3}", peserta.ParticipantId, subName, unsur.id, id_sub_unsur), 3, peserta.JawabanList.Where(t => t.id_unsur == unsur.id && t.id_participant == peserta.ParticipantId && t.id_sub_unsur == id_sub_unsur && t.nilai == 3).Count() > 0)</td>
+                                <td style="text-align: center; vertical-align: middle; border-bottom: 1px solid black;">@Html.RadioButton(string.Format("{0}_{1}_{2}_{3}", peserta.ParticipantId, subName, unsur.id, id_sub_unsur), 4, peserta.JawabanList.Where(t => t.id_unsur == unsur.id && t.id_participant == peserta.ParticipantId && t.id_sub_unsur == id_sub_unsur && t.nilai == 4).Count() > 0)</td>
+                                <td style="text-align: center; vertical-align: middle; border-bottom: 1px solid black; border-right: 1px solid black;">@Html.RadioButton(string.Format("{0}_{1}_{2}_{3}", peserta.ParticipantId, subName, unsur.id, id_sub_unsur), 5, peserta.JawabanList.Where(t => t.id_unsur == unsur.id && t.id_participant == peserta.ParticipantId && t.id_sub_unsur == id_sub_unsur && t.nilai == 5).Count() > 0)</td>
+                            }
+                        </tr>
+                            }
+                            else
+                            {
+                        <tr>
+                            <td style="text-align: center; vertical-align: middle; border-right: 1px solid black;">@Html.DisplayFor(modelItem => subName)</td>
+
+                            @foreach (var unsur in Model.UnsurList)
+                            {
+                                int id_sub_unsur = Model.SubUnsurList.Where(t => t.id_unsur == unsur.id && t.nama == subName).Select(t => t.id).SingleOrDefault();
+                                <td style="text-align: center; vertical-align: middle">@Html.RadioButton(string.Format("{0}_{1}_{2}_{3}", peserta.ParticipantId, subName, unsur.id, id_sub_unsur), 1, peserta.JawabanList.Where(t => t.id_unsur == unsur.id && t.id_participant == peserta.ParticipantId && t.id_sub_unsur == id_sub_unsur && t.nilai == 1).Count() > 0)</td>
+                                <td style="text-align: center; vertical-align: middle">@Html.RadioButton(string.Format("{0}_{1}_{2}_{3}", peserta.ParticipantId, subName, unsur.id, id_sub_unsur), 2, peserta.JawabanList.Where(t => t.id_unsur == unsur.id && t.id_participant == peserta.ParticipantId && t.id_sub_unsur == id_sub_unsur && t.nilai == 2).Count() > 0)</td>
+                                <td style="text-align: center; vertical-align: middle">@Html.RadioButton(string.Format("{0}_{1}_{2}_{3}", peserta.ParticipantId, subName, unsur.id, id_sub_unsur), 3, peserta.JawabanList.Where(t => t.id_unsur == unsur.id && t.id_participant == peserta.ParticipantId && t.id_sub_unsur == id_sub_unsur && t.nilai == 3).Count() > 0)</td>
+                                <td style="text-align: center; vertical-align: middle">@Html.RadioButton(string.Format("{0}_{1}_{2}_{3}", peserta.ParticipantId, subName, unsur.id, id_sub_unsur), 4, peserta.JawabanList.Where(t => t.id_unsur == unsur.id && t.id_participant == peserta.ParticipantId && t.id_sub_unsur == id_sub_unsur && t.nilai == 4).Count() > 0)</td>
+                                <td style="text-align: center; vertical-align: middle; border-right: 1px solid black;">@Html.RadioButton(string.Format("{0}_{1}_{2}_{3}", peserta.ParticipantId, subName, unsur.id, id_sub_unsur), 5, peserta.JawabanList.Where(t => t.id_unsur == unsur.id && t.id_participant == peserta.ParticipantId && t.id_sub_unsur == id_sub_unsur && t.nilai == 5).Count() > 0)</td>
+                            }
+                        </tr>
+                            }
+
+                            index++;
+                        }
+
+                    }
+                </tbody>
+            </table>
+                        
+            
+                                            
+            <div class="form-group">
+                <div class="col-sm-10">
+                    <button class="btn btn-success"><i class="fa fa-save"></i>&nbsp;&nbsp;Simpan</button>
+                </div>
+            </div>                        
+        }
+    </div>
+</div>

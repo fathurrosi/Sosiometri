@@ -1,0 +1,1962 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="SosiometriModel.Store" Alias="Self" Provider="MySql.Data.MySqlClient" ProviderManifestToken="5.5" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityContainer Name="SosiometriModelStoreContainer">
+          <EntitySet Name="m_nilai" EntityType="SosiometriModel.Store.m_nilai" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="m_role" EntityType="SosiometriModel.Store.m_role" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="m_user" EntityType="SosiometriModel.Store.m_user" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="t_angkatan" EntityType="SosiometriModel.Store.t_angkatan" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="t_blok" EntityType="SosiometriModel.Store.t_blok" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="t_bobot" EntityType="SosiometriModel.Store.t_bobot" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="t_kelompok" EntityType="SosiometriModel.Store.t_kelompok" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="t_log" EntityType="SosiometriModel.Store.t_log" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="t_materi" EntityType="SosiometriModel.Store.t_materi" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="t_news" EntityType="SosiometriModel.Store.t_news" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="t_participant" EntityType="SosiometriModel.Store.t_participant" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="t_participant_angkatan" EntityType="SosiometriModel.Store.t_participant_angkatan" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="t_participant_kelompok" EntityType="SosiometriModel.Store.t_participant_kelompok" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="t_participant_nilai" EntityType="SosiometriModel.Store.t_participant_nilai" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="t_participant_nilai_kelompok" EntityType="SosiometriModel.Store.t_participant_nilai_kelompok" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="t_participant_nilai_unsur" EntityType="SosiometriModel.Store.t_participant_nilai_unsur" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="t_participant_ujian" EntityType="SosiometriModel.Store.t_participant_ujian" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="t_sub_unsur" EntityType="SosiometriModel.Store.t_sub_unsur" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="t_ujian" EntityType="SosiometriModel.Store.t_ujian" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="t_unsur" EntityType="SosiometriModel.Store.t_unsur" store:Type="Tables" Schema="sosiometri" />
+          <EntitySet Name="t_user_login" EntityType="SosiometriModel.Store.t_user_login" store:Type="Tables" Schema="sosiometri" />
+          <AssociationSet Name="FK_t_participant_nilai_kelompok_angkatan" Association="SosiometriModel.Store.FK_t_participant_nilai_kelompok_angkatan">
+            <End Role="t_angkatan" EntitySet="t_angkatan" />
+            <End Role="t_participant_nilai_kelompok" EntitySet="t_participant_nilai_kelompok" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_participant_nilai_kelompok_kelompok" Association="SosiometriModel.Store.FK_t_participant_nilai_kelompok_kelompok">
+            <End Role="t_kelompok" EntitySet="t_kelompok" />
+            <End Role="t_participant_nilai_kelompok" EntitySet="t_participant_nilai_kelompok" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_participant_nilai_kelompok_participant" Association="SosiometriModel.Store.FK_t_participant_nilai_kelompok_participant">
+            <End Role="t_participant" EntitySet="t_participant" />
+            <End Role="t_participant_nilai_kelompok" EntitySet="t_participant_nilai_kelompok" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_participant_nilai_unsur_angkatan" Association="SosiometriModel.Store.FK_t_participant_nilai_unsur_angkatan">
+            <End Role="t_angkatan" EntitySet="t_angkatan" />
+            <End Role="t_participant_nilai_unsur" EntitySet="t_participant_nilai_unsur" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_participant_nilai_unsur_kelompok" Association="SosiometriModel.Store.FK_t_participant_nilai_unsur_kelompok">
+            <End Role="t_kelompok" EntitySet="t_kelompok" />
+            <End Role="t_participant_nilai_unsur" EntitySet="t_participant_nilai_unsur" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_participant_nilai_unsur_participant" Association="SosiometriModel.Store.FK_t_participant_nilai_unsur_participant">
+            <End Role="t_participant" EntitySet="t_participant" />
+            <End Role="t_participant_nilai_unsur" EntitySet="t_participant_nilai_unsur" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_participant_nilai_unsur_ujian" Association="SosiometriModel.Store.FK_t_participant_nilai_unsur_ujian">
+            <End Role="t_ujian" EntitySet="t_ujian" />
+            <End Role="t_participant_nilai_unsur" EntitySet="t_participant_nilai_unsur" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_participant_nilai_unsur_unsur" Association="SosiometriModel.Store.FK_t_participant_nilai_unsur_unsur">
+            <End Role="t_unsur" EntitySet="t_unsur" />
+            <End Role="t_participant_nilai_unsur" EntitySet="t_participant_nilai_unsur" />
+          </AssociationSet>
+          <AssociationSet Name="m_materi_fk" Association="SosiometriModel.Store.m_materi_fk">
+            <End Role="t_materi" EntitySet="t_materi" />
+            <End Role="t_kelompok" EntitySet="t_kelompok" />
+          </AssociationSet>
+          <AssociationSet Name="m_user_role_fk" Association="SosiometriModel.Store.m_user_role_fk">
+            <End Role="m_role" EntitySet="m_role" />
+            <End Role="m_user" EntitySet="m_user" />
+          </AssociationSet>
+          <AssociationSet Name="t_angkatan_fk" Association="SosiometriModel.Store.t_angkatan_fk">
+            <End Role="t_angkatan" EntitySet="t_angkatan" />
+            <End Role="t_kelompok" EntitySet="t_kelompok" />
+          </AssociationSet>
+          <AssociationSet Name="t_blok_fk" Association="SosiometriModel.Store.t_blok_fk">
+            <End Role="t_angkatan" EntitySet="t_angkatan" />
+            <End Role="t_blok" EntitySet="t_blok" />
+          </AssociationSet>
+          <AssociationSet Name="t_bobot_fk" Association="SosiometriModel.Store.t_bobot_fk">
+            <End Role="t_angkatan" EntitySet="t_angkatan" />
+            <End Role="t_bobot" EntitySet="t_bobot" />
+          </AssociationSet>
+          <AssociationSet Name="t_materi_fk" Association="SosiometriModel.Store.t_materi_fk">
+            <End Role="t_blok" EntitySet="t_blok" />
+            <End Role="t_materi" EntitySet="t_materi" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_angkatan_ibfk_1" Association="SosiometriModel.Store.t_participant_angkatan_ibfk_1">
+            <End Role="t_angkatan" EntitySet="t_angkatan" />
+            <End Role="t_participant_angkatan" EntitySet="t_participant_angkatan" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_angkatan_ibfk_2" Association="SosiometriModel.Store.t_participant_angkatan_ibfk_2">
+            <End Role="t_participant" EntitySet="t_participant" />
+            <End Role="t_participant_angkatan" EntitySet="t_participant_angkatan" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_kelompok_fk1" Association="SosiometriModel.Store.t_participant_kelompok_fk1">
+            <End Role="t_kelompok" EntitySet="t_kelompok" />
+            <End Role="t_participant_kelompok" EntitySet="t_participant_kelompok" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_kelompok_fk2" Association="SosiometriModel.Store.t_participant_kelompok_fk2">
+            <End Role="t_participant" EntitySet="t_participant" />
+            <End Role="t_participant_kelompok" EntitySet="t_participant_kelompok" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_nilai_fk1" Association="SosiometriModel.Store.t_participant_nilai_fk1">
+            <End Role="t_participant" EntitySet="t_participant" />
+            <End Role="t_participant_nilai" EntitySet="t_participant_nilai" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_nilai_fk2" Association="SosiometriModel.Store.t_participant_nilai_fk2">
+            <End Role="t_ujian" EntitySet="t_ujian" />
+            <End Role="t_participant_nilai" EntitySet="t_participant_nilai" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_nilai_fk3" Association="SosiometriModel.Store.t_participant_nilai_fk3">
+            <End Role="t_kelompok" EntitySet="t_kelompok" />
+            <End Role="t_participant_nilai" EntitySet="t_participant_nilai" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_nilai_fk4" Association="SosiometriModel.Store.t_participant_nilai_fk4">
+            <End Role="t_participant" EntitySet="t_participant" />
+            <End Role="t_participant_nilai" EntitySet="t_participant_nilai" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_nilai_fk5" Association="SosiometriModel.Store.t_participant_nilai_fk5">
+            <End Role="t_sub_unsur" EntitySet="t_sub_unsur" />
+            <End Role="t_participant_nilai" EntitySet="t_participant_nilai" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_nilai_fk6" Association="SosiometriModel.Store.t_participant_nilai_fk6">
+            <End Role="t_unsur" EntitySet="t_unsur" />
+            <End Role="t_participant_nilai" EntitySet="t_participant_nilai" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_nilai_fk7" Association="SosiometriModel.Store.t_participant_nilai_fk7">
+            <End Role="t_angkatan" EntitySet="t_angkatan" />
+            <End Role="t_participant_nilai" EntitySet="t_participant_nilai" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_ujian_fk1" Association="SosiometriModel.Store.t_participant_ujian_fk1">
+            <End Role="t_participant" EntitySet="t_participant" />
+            <End Role="t_participant_ujian" EntitySet="t_participant_ujian" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_ujian_fk2" Association="SosiometriModel.Store.t_participant_ujian_fk2">
+            <End Role="t_ujian" EntitySet="t_ujian" />
+            <End Role="t_participant_ujian" EntitySet="t_participant_ujian" />
+          </AssociationSet>
+          <AssociationSet Name="t_sub_unsur_fk" Association="SosiometriModel.Store.t_sub_unsur_fk">
+            <End Role="t_unsur" EntitySet="t_unsur" />
+            <End Role="t_sub_unsur" EntitySet="t_sub_unsur" />
+          </AssociationSet>
+          <AssociationSet Name="t_ujian_fk_1" Association="SosiometriModel.Store.t_ujian_fk_1">
+            <End Role="t_materi" EntitySet="t_materi" />
+            <End Role="t_ujian" EntitySet="t_ujian" />
+          </AssociationSet>
+          <AssociationSet Name="t_ujian_fk_2" Association="SosiometriModel.Store.t_ujian_fk_2">
+            <End Role="t_angkatan" EntitySet="t_angkatan" />
+            <End Role="t_ujian" EntitySet="t_ujian" />
+          </AssociationSet>
+          <AssociationSet Name="t_unsur_fk" Association="SosiometriModel.Store.t_unsur_fk">
+            <End Role="t_angkatan" EntitySet="t_angkatan" />
+            <End Role="t_unsur" EntitySet="t_unsur" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="m_nilai">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="nama" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="m_role">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="role" Type="varchar" Nullable="false" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="m_user">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="username" Type="varchar" Nullable="false" MaxLength="100" />
+          <Property Name="id_role" Type="int" Nullable="false" />
+          <Property Name="password" Type="varchar" MaxLength="100" />
+          <Property Name="name" Type="varchar" MaxLength="100" />
+          <Property Name="place_of_birth" Type="varchar" MaxLength="100" />
+          <Property Name="date_of_birth" Type="date" />
+          <Property Name="id_card_no" Type="varchar" MaxLength="50" />
+          <Property Name="gender" Type="tinyint" />
+          <Property Name="address" Type="varchar" MaxLength="255" />
+          <Property Name="email" Type="varchar" MaxLength="100" />
+          <Property Name="last_education" Type="varchar" MaxLength="100" />
+          <Property Name="job" Type="varchar" MaxLength="100" />
+          <Property Name="agency_name" Type="varchar" MaxLength="100" />
+          <Property Name="phone_no" Type="varchar" MaxLength="100" />
+          <Property Name="image_url" Type="varchar" MaxLength="500" />
+          <Property Name="status" Type="tinyint" />
+          <Property Name="created_by" Type="varchar" MaxLength="100" />
+          <Property Name="created_date" Type="datetime" />
+          <Property Name="updated_by" Type="varchar" MaxLength="100" />
+          <Property Name="updated_date" Type="datetime" />
+        </EntityType>
+        <EntityType Name="t_angkatan">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="nama" Type="varchar" MaxLength="100" />
+          <Property Name="periode_mulai" Type="date" />
+          <Property Name="periode_selesai" Type="date" />
+        </EntityType>
+        <EntityType Name="t_blok">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="nama" Type="varchar" MaxLength="100" />
+          <Property Name="id_angkatan" Type="int" />
+        </EntityType>
+        <EntityType Name="t_bobot">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="bobot_kelompok_kecil" Type="int" />
+          <Property Name="bobot_kelompok_sedang" Type="int" />
+          <Property Name="bobot_kelompok_besar" Type="int" />
+          <Property Name="id_angkatan" Type="int" />
+        </EntityType>
+        <EntityType Name="t_kelompok">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="nama" Type="varchar" MaxLength="100" />
+          <Property Name="tipe_kelompok" Type="tinyint" />
+          <Property Name="id_materi" Type="int" />
+          <Property Name="id_angkatan" Type="int" />
+        </EntityType>
+        <EntityType Name="t_log">
+          <Key>
+            <PropertyRef Name="created" />
+          </Key>
+          <Property Name="created" Type="datetime" Nullable="false" />
+          <Property Name="Username" Type="varchar" MaxLength="100" />
+          <Property Name="log_type" Type="varchar" MaxLength="20" />
+          <Property Name="Message" Type="text" />
+          <Property Name="ip_address" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="t_materi">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="nama" Type="varchar" MaxLength="100" />
+          <Property Name="id_blok" Type="int" />
+        </EntityType>
+        <EntityType Name="t_news">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="bigint" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="news_position" Type="int" />
+          <Property Name="title" Type="varchar" MaxLength="500" />
+          <Property Name="description" Type="varchar" MaxLength="5000" />
+          <Property Name="content" Type="text" />
+          <Property Name="created_date" Type="datetime" />
+          <Property Name="created_by" Type="varchar" MaxLength="50" />
+          <Property Name="updated_date" Type="datetime" />
+          <Property Name="updated_by" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="t_participant">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="username" Type="varchar" Nullable="false" MaxLength="100" />
+          <Property Name="generation" Type="varchar" MaxLength="999" />
+          <Property Name="participant_name" Type="varchar" MaxLength="200" />
+          <Property Name="title_ahead" Type="varchar" MaxLength="100" />
+          <Property Name="title_behind" Type="varchar" MaxLength="100" />
+          <Property Name="image_url" Type="varchar" MaxLength="200" />
+          <Property Name="job" Type="varchar" MaxLength="200" />
+          <Property Name="agency_name" Type="varchar" MaxLength="200" />
+          <Property Name="agency_address" Type="varchar" MaxLength="999" />
+          <Property Name="agency_phone_no" Type="varchar" MaxLength="999" />
+          <Property Name="nip" Type="varchar" MaxLength="100" />
+          <Property Name="position" Type="varchar" MaxLength="200" />
+          <Property Name="section" Type="varchar" MaxLength="100" />
+          <Property Name="rank_position" Type="varchar" MaxLength="100" />
+          <Property Name="place_of_birth" Type="varchar" MaxLength="100" />
+          <Property Name="date_of_birth" Type="varchar" MaxLength="100" />
+          <Property Name="id_card_no" Type="varchar" MaxLength="100" />
+          <Property Name="address" Type="varchar" MaxLength="999" />
+          <Property Name="phone_no" Type="varchar" MaxLength="100" />
+          <Property Name="email" Type="varchar" MaxLength="100" />
+          <Property Name="gender" Type="varchar" MaxLength="100" />
+          <Property Name="religion" Type="varchar" MaxLength="100" />
+          <Property Name="clan" Type="varchar" MaxLength="100" />
+          <Property Name="status" Type="varchar" MaxLength="100" />
+          <Property Name="created_by" Type="varchar" MaxLength="100" />
+          <Property Name="created_date" Type="datetime" />
+          <Property Name="updated_by" Type="varchar" MaxLength="100" />
+          <Property Name="updated_date" Type="datetime" />
+        </EntityType>
+        <EntityType Name="t_participant_angkatan">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="id_participant" Type="int" />
+          <Property Name="id_angkatan" Type="int" />
+        </EntityType>
+        <EntityType Name="t_participant_kelompok">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="id_participant" Type="int" />
+          <Property Name="id_kelompok" Type="int" />
+        </EntityType>
+        <EntityType Name="t_participant_nilai">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="bigint" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="id_participant" Type="int" />
+          <Property Name="id_ujian" Type="int" />
+          <Property Name="id_kelompok" Type="int" />
+          <Property Name="id_sub_unsur" Type="int" />
+          <Property Name="nilai" Type="int" />
+          <Property Name="penilai" Type="int" />
+          <Property Name="created_date" Type="datetime" />
+          <Property Name="updated_date" Type="datetime" />
+          <Property Name="id_angkatan" Type="int" />
+          <Property Name="id_unsur" Type="int" />
+        </EntityType>
+        <EntityType Name="t_participant_nilai_kelompok">
+          <Key>
+            <PropertyRef Name="id_participant" />
+            <PropertyRef Name="id_angkatan" />
+            <PropertyRef Name="id_kelompok" />
+          </Key>
+          <Property Name="id_participant" Type="int" Nullable="false" />
+          <Property Name="id_angkatan" Type="int" Nullable="false" />
+          <Property Name="id_kelompok" Type="int" Nullable="false" />
+          <Property Name="bobot_kelompok" Type="decimal" Nullable="false" Scale="2" />
+          <Property Name="jumlah_nilai_sosiometri_unsur" Type="decimal" Nullable="false" Precision="18" Scale="3" />
+          <Property Name="jumlah_unsur" Type="int" />
+          <Property Name="nilai_sosiometri_kelompok" Type="decimal" Nullable="false" Precision="18" Scale="3" />
+          <Property Name="created_by" Type="varchar" MaxLength="50" />
+          <Property Name="updated_by" Type="varchar" MaxLength="50" />
+          <Property Name="created_date" Type="datetime" />
+          <Property Name="updated_date" Type="datetime" />
+        </EntityType>
+        <EntityType Name="t_participant_nilai_unsur">
+          <Key>
+            <PropertyRef Name="id_participant" />
+            <PropertyRef Name="id_ujian" />
+            <PropertyRef Name="id_angkatan" />
+            <PropertyRef Name="id_kelompok" />
+            <PropertyRef Name="id_unsur" />
+          </Key>
+          <Property Name="id_participant" Type="int" Nullable="false" />
+          <Property Name="id_ujian" Type="int" Nullable="false" />
+          <Property Name="id_angkatan" Type="int" Nullable="false" />
+          <Property Name="id_kelompok" Type="int" Nullable="false" />
+          <Property Name="id_unsur" Type="int" Nullable="false" />
+          <Property Name="skor_unsur" Type="decimal" Nullable="false" Precision="18" Scale="3" />
+          <Property Name="nilai_sosiometri_unsur" Type="decimal" Nullable="false" Precision="18" Scale="3" />
+          <Property Name="bobot_unsur" Type="decimal" Nullable="false" Scale="2" />
+          <Property Name="jumlah_peserta" Type="int" Nullable="false" />
+          <Property Name="nilai1" Type="int" Nullable="false" />
+          <Property Name="nilai2" Type="int" Nullable="false" />
+          <Property Name="nilai3" Type="int" Nullable="false" />
+          <Property Name="nilai4" Type="int" Nullable="false" />
+          <Property Name="nilai5" Type="int" Nullable="false" />
+          <Property Name="jumlah_sub_unsur" Type="int" Nullable="false" />
+          <Property Name="created_by" Type="varchar" MaxLength="50" />
+          <Property Name="updated_by" Type="varchar" MaxLength="50" />
+          <Property Name="created_date" Type="datetime" />
+          <Property Name="updated_date" Type="datetime" />
+        </EntityType>
+        <EntityType Name="t_participant_ujian">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="id_participant" Type="int" />
+          <Property Name="id_ujian" Type="int" />
+          <Property Name="status" Type="tinyint" />
+        </EntityType>
+        <EntityType Name="t_sub_unsur">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="nama" Type="varchar" MaxLength="100" />
+          <Property Name="deskripsi" Type="varchar" MaxLength="255" />
+          <Property Name="id_unsur" Type="int" />
+        </EntityType>
+        <EntityType Name="t_ujian">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="mulai" Type="datetime" />
+          <Property Name="selesai" Type="datetime" />
+          <Property Name="id_materi" Type="int" />
+          <Property Name="id_angkatan" Type="int" />
+        </EntityType>
+        <EntityType Name="t_unsur">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="nama" Type="varchar" MaxLength="100" />
+          <Property Name="deskripsi" Type="varchar" MaxLength="255" />
+          <Property Name="id_angkatan" Type="int" />
+          <Property Name="bobot" Type="int" />
+        </EntityType>
+        <EntityType Name="t_user_login">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="username" Type="varchar" Nullable="false" MaxLength="100" />
+          <Property Name="ip_address" Type="varchar" MaxLength="100" />
+          <Property Name="login_time" Type="datetime" />
+          <Property Name="logout_time" Type="datetime" />
+        </EntityType>
+        <Association Name="FK_t_participant_nilai_kelompok_angkatan">
+          <End Role="t_angkatan" Type="SosiometriModel.Store.t_angkatan" Multiplicity="1" />
+          <End Role="t_participant_nilai_kelompok" Type="SosiometriModel.Store.t_participant_nilai_kelompok" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_angkatan">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai_kelompok">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_participant_nilai_kelompok_kelompok">
+          <End Role="t_kelompok" Type="SosiometriModel.Store.t_kelompok" Multiplicity="1" />
+          <End Role="t_participant_nilai_kelompok" Type="SosiometriModel.Store.t_participant_nilai_kelompok" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_kelompok">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai_kelompok">
+              <PropertyRef Name="id_kelompok" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_participant_nilai_kelompok_participant">
+          <End Role="t_participant" Type="SosiometriModel.Store.t_participant" Multiplicity="1" />
+          <End Role="t_participant_nilai_kelompok" Type="SosiometriModel.Store.t_participant_nilai_kelompok" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_participant">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai_kelompok">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_participant_nilai_unsur_angkatan">
+          <End Role="t_angkatan" Type="SosiometriModel.Store.t_angkatan" Multiplicity="1" />
+          <End Role="t_participant_nilai_unsur" Type="SosiometriModel.Store.t_participant_nilai_unsur" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_angkatan">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai_unsur">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_participant_nilai_unsur_kelompok">
+          <End Role="t_kelompok" Type="SosiometriModel.Store.t_kelompok" Multiplicity="1" />
+          <End Role="t_participant_nilai_unsur" Type="SosiometriModel.Store.t_participant_nilai_unsur" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_kelompok">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai_unsur">
+              <PropertyRef Name="id_kelompok" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_participant_nilai_unsur_participant">
+          <End Role="t_participant" Type="SosiometriModel.Store.t_participant" Multiplicity="1" />
+          <End Role="t_participant_nilai_unsur" Type="SosiometriModel.Store.t_participant_nilai_unsur" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_participant">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai_unsur">
+              <PropertyRef Name="id_participant" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_participant_nilai_unsur_ujian">
+          <End Role="t_ujian" Type="SosiometriModel.Store.t_ujian" Multiplicity="1" />
+          <End Role="t_participant_nilai_unsur" Type="SosiometriModel.Store.t_participant_nilai_unsur" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_ujian">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai_unsur">
+              <PropertyRef Name="id_ujian" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_participant_nilai_unsur_unsur">
+          <End Role="t_unsur" Type="SosiometriModel.Store.t_unsur" Multiplicity="1" />
+          <End Role="t_participant_nilai_unsur" Type="SosiometriModel.Store.t_participant_nilai_unsur" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_unsur">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai_unsur">
+              <PropertyRef Name="id_unsur" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="m_materi_fk">
+          <End Role="t_materi" Type="SosiometriModel.Store.t_materi" Multiplicity="0..1" />
+          <End Role="t_kelompok" Type="SosiometriModel.Store.t_kelompok" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_materi">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_kelompok">
+              <PropertyRef Name="id_materi" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="m_user_role_fk">
+          <End Role="m_role" Type="SosiometriModel.Store.m_role" Multiplicity="1" />
+          <End Role="m_user" Type="SosiometriModel.Store.m_user" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="m_role">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="m_user">
+              <PropertyRef Name="id_role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_angkatan_fk">
+          <End Role="t_angkatan" Type="SosiometriModel.Store.t_angkatan" Multiplicity="0..1" />
+          <End Role="t_kelompok" Type="SosiometriModel.Store.t_kelompok" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_angkatan">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_kelompok">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_blok_fk">
+          <End Role="t_angkatan" Type="SosiometriModel.Store.t_angkatan" Multiplicity="0..1" />
+          <End Role="t_blok" Type="SosiometriModel.Store.t_blok" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_angkatan">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_blok">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_bobot_fk">
+          <End Role="t_angkatan" Type="SosiometriModel.Store.t_angkatan" Multiplicity="0..1" />
+          <End Role="t_bobot" Type="SosiometriModel.Store.t_bobot" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_angkatan">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_bobot">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_materi_fk">
+          <End Role="t_blok" Type="SosiometriModel.Store.t_blok" Multiplicity="0..1" />
+          <End Role="t_materi" Type="SosiometriModel.Store.t_materi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_blok">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_materi">
+              <PropertyRef Name="id_blok" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_angkatan_ibfk_1">
+          <End Role="t_angkatan" Type="SosiometriModel.Store.t_angkatan" Multiplicity="0..1" />
+          <End Role="t_participant_angkatan" Type="SosiometriModel.Store.t_participant_angkatan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_angkatan">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_angkatan">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_angkatan_ibfk_2">
+          <End Role="t_participant" Type="SosiometriModel.Store.t_participant" Multiplicity="0..1" />
+          <End Role="t_participant_angkatan" Type="SosiometriModel.Store.t_participant_angkatan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_participant">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_angkatan">
+              <PropertyRef Name="id_participant" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_kelompok_fk1">
+          <End Role="t_kelompok" Type="SosiometriModel.Store.t_kelompok" Multiplicity="0..1" />
+          <End Role="t_participant_kelompok" Type="SosiometriModel.Store.t_participant_kelompok" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_kelompok">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_kelompok">
+              <PropertyRef Name="id_kelompok" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_kelompok_fk2">
+          <End Role="t_participant" Type="SosiometriModel.Store.t_participant" Multiplicity="0..1" />
+          <End Role="t_participant_kelompok" Type="SosiometriModel.Store.t_participant_kelompok" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_participant">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_kelompok">
+              <PropertyRef Name="id_participant" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_nilai_fk1">
+          <End Role="t_participant" Type="SosiometriModel.Store.t_participant" Multiplicity="0..1" />
+          <End Role="t_participant_nilai" Type="SosiometriModel.Store.t_participant_nilai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_participant">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai">
+              <PropertyRef Name="id_participant" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_nilai_fk2">
+          <End Role="t_ujian" Type="SosiometriModel.Store.t_ujian" Multiplicity="0..1" />
+          <End Role="t_participant_nilai" Type="SosiometriModel.Store.t_participant_nilai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_ujian">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai">
+              <PropertyRef Name="id_ujian" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_nilai_fk3">
+          <End Role="t_kelompok" Type="SosiometriModel.Store.t_kelompok" Multiplicity="0..1" />
+          <End Role="t_participant_nilai" Type="SosiometriModel.Store.t_participant_nilai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_kelompok">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai">
+              <PropertyRef Name="id_kelompok" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_nilai_fk4">
+          <End Role="t_participant" Type="SosiometriModel.Store.t_participant" Multiplicity="0..1" />
+          <End Role="t_participant_nilai" Type="SosiometriModel.Store.t_participant_nilai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_participant">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai">
+              <PropertyRef Name="penilai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_nilai_fk5">
+          <End Role="t_sub_unsur" Type="SosiometriModel.Store.t_sub_unsur" Multiplicity="0..1" />
+          <End Role="t_participant_nilai" Type="SosiometriModel.Store.t_participant_nilai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_sub_unsur">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai">
+              <PropertyRef Name="id_sub_unsur" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_nilai_fk6">
+          <End Role="t_unsur" Type="SosiometriModel.Store.t_unsur" Multiplicity="0..1" />
+          <End Role="t_participant_nilai" Type="SosiometriModel.Store.t_participant_nilai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_unsur">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai">
+              <PropertyRef Name="id_unsur" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_nilai_fk7">
+          <End Role="t_angkatan" Type="SosiometriModel.Store.t_angkatan" Multiplicity="0..1" />
+          <End Role="t_participant_nilai" Type="SosiometriModel.Store.t_participant_nilai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_angkatan">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_ujian_fk1">
+          <End Role="t_participant" Type="SosiometriModel.Store.t_participant" Multiplicity="0..1" />
+          <End Role="t_participant_ujian" Type="SosiometriModel.Store.t_participant_ujian" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_participant">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_ujian">
+              <PropertyRef Name="id_participant" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_ujian_fk2">
+          <End Role="t_ujian" Type="SosiometriModel.Store.t_ujian" Multiplicity="0..1" />
+          <End Role="t_participant_ujian" Type="SosiometriModel.Store.t_participant_ujian" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_ujian">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_ujian">
+              <PropertyRef Name="id_ujian" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_sub_unsur_fk">
+          <End Role="t_unsur" Type="SosiometriModel.Store.t_unsur" Multiplicity="0..1" />
+          <End Role="t_sub_unsur" Type="SosiometriModel.Store.t_sub_unsur" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_unsur">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_sub_unsur">
+              <PropertyRef Name="id_unsur" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_ujian_fk_1">
+          <End Role="t_materi" Type="SosiometriModel.Store.t_materi" Multiplicity="0..1" />
+          <End Role="t_ujian" Type="SosiometriModel.Store.t_ujian" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_materi">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_ujian">
+              <PropertyRef Name="id_materi" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_ujian_fk_2">
+          <End Role="t_angkatan" Type="SosiometriModel.Store.t_angkatan" Multiplicity="0..1" />
+          <End Role="t_ujian" Type="SosiometriModel.Store.t_ujian" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_angkatan">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_ujian">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_unsur_fk">
+          <End Role="t_angkatan" Type="SosiometriModel.Store.t_angkatan" Multiplicity="0..1" />
+          <End Role="t_unsur" Type="SosiometriModel.Store.t_unsur" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_angkatan">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_unsur">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="SosiometriModel" Alias="Self" p1:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:p1="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="SosiometriEntities" p1:LazyLoadingEnabled="true">
+          <EntitySet Name="m_nilai" EntityType="SosiometriModel.m_nilai" />
+          <EntitySet Name="m_role" EntityType="SosiometriModel.m_role" />
+          <EntitySet Name="m_user" EntityType="SosiometriModel.m_user" />
+          <EntitySet Name="t_angkatan" EntityType="SosiometriModel.t_angkatan" />
+          <EntitySet Name="t_blok" EntityType="SosiometriModel.t_blok" />
+          <EntitySet Name="t_kelompok" EntityType="SosiometriModel.t_kelompok" />
+          <EntitySet Name="t_materi" EntityType="SosiometriModel.t_materi" />
+          <EntitySet Name="t_participant" EntityType="SosiometriModel.t_participant" />
+          <EntitySet Name="t_participant_angkatan" EntityType="SosiometriModel.t_participant_angkatan" />
+          <EntitySet Name="t_participant_kelompok" EntityType="SosiometriModel.t_participant_kelompok" />
+          <EntitySet Name="t_participant_ujian" EntityType="SosiometriModel.t_participant_ujian" />
+          <EntitySet Name="t_sub_unsur" EntityType="SosiometriModel.t_sub_unsur" />
+          <EntitySet Name="t_ujian" EntityType="SosiometriModel.t_ujian" />
+          <EntitySet Name="t_unsur" EntityType="SosiometriModel.t_unsur" />
+          <EntitySet Name="t_user_login" EntityType="SosiometriModel.t_user_login" />
+          <AssociationSet Name="m_user_role_fk" Association="SosiometriModel.m_user_role_fk">
+            <End Role="m_role" EntitySet="m_role" />
+            <End Role="m_user" EntitySet="m_user" />
+          </AssociationSet>
+          <AssociationSet Name="t_angkatan_fk" Association="SosiometriModel.t_angkatan_fk">
+            <End Role="t_angkatan" EntitySet="t_angkatan" />
+            <End Role="t_kelompok" EntitySet="t_kelompok" />
+          </AssociationSet>
+          <AssociationSet Name="t_blok_fk" Association="SosiometriModel.t_blok_fk">
+            <End Role="t_angkatan" EntitySet="t_angkatan" />
+            <End Role="t_blok" EntitySet="t_blok" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_angkatan_ibfk_1" Association="SosiometriModel.t_participant_angkatan_ibfk_1">
+            <End Role="t_angkatan" EntitySet="t_angkatan" />
+            <End Role="t_participant_angkatan" EntitySet="t_participant_angkatan" />
+          </AssociationSet>
+          <AssociationSet Name="t_ujian_fk_2" Association="SosiometriModel.t_ujian_fk_2">
+            <End Role="t_angkatan" EntitySet="t_angkatan" />
+            <End Role="t_ujian" EntitySet="t_ujian" />
+          </AssociationSet>
+          <AssociationSet Name="t_unsur_fk" Association="SosiometriModel.t_unsur_fk">
+            <End Role="t_angkatan" EntitySet="t_angkatan" />
+            <End Role="t_unsur" EntitySet="t_unsur" />
+          </AssociationSet>
+          <AssociationSet Name="t_materi_fk" Association="SosiometriModel.t_materi_fk">
+            <End Role="t_blok" EntitySet="t_blok" />
+            <End Role="t_materi" EntitySet="t_materi" />
+          </AssociationSet>
+          <AssociationSet Name="m_materi_fk" Association="SosiometriModel.m_materi_fk">
+            <End Role="t_materi" EntitySet="t_materi" />
+            <End Role="t_kelompok" EntitySet="t_kelompok" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_kelompok_fk1" Association="SosiometriModel.t_participant_kelompok_fk1">
+            <End Role="t_kelompok" EntitySet="t_kelompok" />
+            <End Role="t_participant_kelompok" EntitySet="t_participant_kelompok" />
+          </AssociationSet>
+          <AssociationSet Name="t_ujian_fk_1" Association="SosiometriModel.t_ujian_fk_1">
+            <End Role="t_materi" EntitySet="t_materi" />
+            <End Role="t_ujian" EntitySet="t_ujian" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_angkatan_ibfk_2" Association="SosiometriModel.t_participant_angkatan_ibfk_2">
+            <End Role="t_participant" EntitySet="t_participant" />
+            <End Role="t_participant_angkatan" EntitySet="t_participant_angkatan" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_kelompok_fk2" Association="SosiometriModel.t_participant_kelompok_fk2">
+            <End Role="t_participant" EntitySet="t_participant" />
+            <End Role="t_participant_kelompok" EntitySet="t_participant_kelompok" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_ujian_fk1" Association="SosiometriModel.t_participant_ujian_fk1">
+            <End Role="t_participant" EntitySet="t_participant" />
+            <End Role="t_participant_ujian" EntitySet="t_participant_ujian" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_ujian_fk2" Association="SosiometriModel.t_participant_ujian_fk2">
+            <End Role="t_ujian" EntitySet="t_ujian" />
+            <End Role="t_participant_ujian" EntitySet="t_participant_ujian" />
+          </AssociationSet>
+          <AssociationSet Name="t_sub_unsur_fk" Association="SosiometriModel.t_sub_unsur_fk">
+            <End Role="t_unsur" EntitySet="t_unsur" />
+            <End Role="t_sub_unsur" EntitySet="t_sub_unsur" />
+          </AssociationSet>
+          <EntitySet Name="t_bobot" EntityType="SosiometriModel.t_bobot" />
+          <AssociationSet Name="t_bobot_fk" Association="SosiometriModel.t_bobot_fk">
+            <End Role="t_angkatan" EntitySet="t_angkatan" />
+            <End Role="t_bobot" EntitySet="t_bobot" />
+          </AssociationSet>
+          <EntitySet Name="t_log" EntityType="SosiometriModel.t_log" />
+          <EntitySet Name="t_participant_nilai" EntityType="SosiometriModel.t_participant_nilai" />
+          <AssociationSet Name="t_participant_nilai_fk7" Association="SosiometriModel.t_participant_nilai_fk7">
+            <End Role="t_angkatan" EntitySet="t_angkatan" />
+            <End Role="t_participant_nilai" EntitySet="t_participant_nilai" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_nilai_fk3" Association="SosiometriModel.t_participant_nilai_fk3">
+            <End Role="t_kelompok" EntitySet="t_kelompok" />
+            <End Role="t_participant_nilai" EntitySet="t_participant_nilai" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_nilai_fk1" Association="SosiometriModel.t_participant_nilai_fk1">
+            <End Role="t_participant" EntitySet="t_participant" />
+            <End Role="t_participant_nilai" EntitySet="t_participant_nilai" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_nilai_fk4" Association="SosiometriModel.t_participant_nilai_fk4">
+            <End Role="t_participant" EntitySet="t_participant" />
+            <End Role="t_participant_nilai" EntitySet="t_participant_nilai" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_nilai_fk2" Association="SosiometriModel.t_participant_nilai_fk2">
+            <End Role="t_ujian" EntitySet="t_ujian" />
+            <End Role="t_participant_nilai" EntitySet="t_participant_nilai" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_nilai_fk5" Association="SosiometriModel.t_participant_nilai_fk5">
+            <End Role="t_sub_unsur" EntitySet="t_sub_unsur" />
+            <End Role="t_participant_nilai" EntitySet="t_participant_nilai" />
+          </AssociationSet>
+          <AssociationSet Name="t_participant_nilai_fk6" Association="SosiometriModel.t_participant_nilai_fk6">
+            <End Role="t_unsur" EntitySet="t_unsur" />
+            <End Role="t_participant_nilai" EntitySet="t_participant_nilai" />
+          </AssociationSet>
+          <EntitySet Name="t_participant_nilai_kelompok" EntityType="SosiometriModel.t_participant_nilai_kelompok" />
+          <AssociationSet Name="FK_t_participant_nilai_kelompok_angkatan" Association="SosiometriModel.FK_t_participant_nilai_kelompok_angkatan">
+            <End Role="t_angkatan" EntitySet="t_angkatan" />
+            <End Role="t_participant_nilai_kelompok" EntitySet="t_participant_nilai_kelompok" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_participant_nilai_kelompok_kelompok" Association="SosiometriModel.FK_t_participant_nilai_kelompok_kelompok">
+            <End Role="t_kelompok" EntitySet="t_kelompok" />
+            <End Role="t_participant_nilai_kelompok" EntitySet="t_participant_nilai_kelompok" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_participant_nilai_kelompok_participant" Association="SosiometriModel.FK_t_participant_nilai_kelompok_participant">
+            <End Role="t_participant" EntitySet="t_participant" />
+            <End Role="t_participant_nilai_kelompok" EntitySet="t_participant_nilai_kelompok" />
+          </AssociationSet>
+          <EntitySet Name="t_participant_nilai_unsur" EntityType="SosiometriModel.t_participant_nilai_unsur" />
+          <AssociationSet Name="FK_t_participant_nilai_unsur_angkatan" Association="SosiometriModel.FK_t_participant_nilai_unsur_angkatan">
+            <End Role="t_angkatan" EntitySet="t_angkatan" />
+            <End Role="t_participant_nilai_unsur" EntitySet="t_participant_nilai_unsur" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_participant_nilai_unsur_kelompok" Association="SosiometriModel.FK_t_participant_nilai_unsur_kelompok">
+            <End Role="t_kelompok" EntitySet="t_kelompok" />
+            <End Role="t_participant_nilai_unsur" EntitySet="t_participant_nilai_unsur" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_participant_nilai_unsur_participant" Association="SosiometriModel.FK_t_participant_nilai_unsur_participant">
+            <End Role="t_participant" EntitySet="t_participant" />
+            <End Role="t_participant_nilai_unsur" EntitySet="t_participant_nilai_unsur" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_participant_nilai_unsur_ujian" Association="SosiometriModel.FK_t_participant_nilai_unsur_ujian">
+            <End Role="t_ujian" EntitySet="t_ujian" />
+            <End Role="t_participant_nilai_unsur" EntitySet="t_participant_nilai_unsur" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_participant_nilai_unsur_unsur" Association="SosiometriModel.FK_t_participant_nilai_unsur_unsur">
+            <End Role="t_unsur" EntitySet="t_unsur" />
+            <End Role="t_participant_nilai_unsur" EntitySet="t_participant_nilai_unsur" />
+          </AssociationSet>
+          <EntitySet Name="t_news" EntityType="SosiometriModel.t_news" />
+          </EntityContainer>
+        <EntityType Name="m_nilai">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="nama" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="m_role">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="role" Type="String" Nullable="false" MaxLength="100" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="m_user" Relationship="SosiometriModel.m_user_role_fk" FromRole="m_role" ToRole="m_user" />
+        </EntityType>
+        <EntityType Name="m_user">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="username" Type="String" Nullable="false" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="id_role" Type="Int32" Nullable="false" />
+          <Property Name="password" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="name" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="place_of_birth" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="date_of_birth" Type="DateTime" />
+          <Property Name="id_card_no" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="gender" Type="SByte" />
+          <Property Name="address" Type="String" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="email" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="last_education" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="job" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="agency_name" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="phone_no" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="image_url" Type="String" MaxLength="500" Unicode="false" FixedLength="false" />
+          <Property Name="status" Type="SByte" />
+          <Property Name="created_by" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="created_date" Type="DateTime" />
+          <Property Name="updated_by" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="updated_date" Type="DateTime" />
+          <NavigationProperty Name="m_role" Relationship="SosiometriModel.m_user_role_fk" FromRole="m_user" ToRole="m_role" />
+        </EntityType>
+        <EntityType Name="t_angkatan">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="nama" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="periode_mulai" Type="DateTime" />
+          <Property Name="periode_selesai" Type="DateTime" />
+          <NavigationProperty Name="t_kelompok" Relationship="SosiometriModel.t_angkatan_fk" FromRole="t_angkatan" ToRole="t_kelompok" />
+          <NavigationProperty Name="t_blok" Relationship="SosiometriModel.t_blok_fk" FromRole="t_angkatan" ToRole="t_blok" />
+          <NavigationProperty Name="t_participant_angkatan" Relationship="SosiometriModel.t_participant_angkatan_ibfk_1" FromRole="t_angkatan" ToRole="t_participant_angkatan" />
+          <NavigationProperty Name="t_ujian" Relationship="SosiometriModel.t_ujian_fk_2" FromRole="t_angkatan" ToRole="t_ujian" />
+          <NavigationProperty Name="t_unsur" Relationship="SosiometriModel.t_unsur_fk" FromRole="t_angkatan" ToRole="t_unsur" />
+          <NavigationProperty Name="t_bobot" Relationship="SosiometriModel.t_bobot_fk" FromRole="t_angkatan" ToRole="t_bobot" />
+          <NavigationProperty Name="t_participant_nilai" Relationship="SosiometriModel.t_participant_nilai_fk7" FromRole="t_angkatan" ToRole="t_participant_nilai" />
+          <NavigationProperty Name="t_participant_nilai_kelompok" Relationship="SosiometriModel.FK_t_participant_nilai_kelompok_angkatan" FromRole="t_angkatan" ToRole="t_participant_nilai_kelompok" />
+          <NavigationProperty Name="t_participant_nilai_unsur" Relationship="SosiometriModel.FK_t_participant_nilai_unsur_angkatan" FromRole="t_angkatan" ToRole="t_participant_nilai_unsur" />
+        </EntityType>
+        <EntityType Name="t_blok">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="nama" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="id_angkatan" Type="Int32" />
+          <NavigationProperty Name="t_angkatan" Relationship="SosiometriModel.t_blok_fk" FromRole="t_blok" ToRole="t_angkatan" />
+          <NavigationProperty Name="t_materi" Relationship="SosiometriModel.t_materi_fk" FromRole="t_blok" ToRole="t_materi" />
+        </EntityType>
+        <EntityType Name="t_kelompok">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="nama" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="tipe_kelompok" Type="SByte" />
+          <Property Name="id_materi" Type="Int32" />
+          <Property Name="id_angkatan" Type="Int32" />
+          <NavigationProperty Name="t_angkatan" Relationship="SosiometriModel.t_angkatan_fk" FromRole="t_kelompok" ToRole="t_angkatan" />
+          <NavigationProperty Name="t_materi" Relationship="SosiometriModel.m_materi_fk" FromRole="t_kelompok" ToRole="t_materi" />
+          <NavigationProperty Name="t_participant_kelompok" Relationship="SosiometriModel.t_participant_kelompok_fk1" FromRole="t_kelompok" ToRole="t_participant_kelompok" />
+          <NavigationProperty Name="t_participant_nilai" Relationship="SosiometriModel.t_participant_nilai_fk3" FromRole="t_kelompok" ToRole="t_participant_nilai" />
+          <NavigationProperty Name="t_participant_nilai_kelompok" Relationship="SosiometriModel.FK_t_participant_nilai_kelompok_kelompok" FromRole="t_kelompok" ToRole="t_participant_nilai_kelompok" />
+          <NavigationProperty Name="t_participant_nilai_unsur" Relationship="SosiometriModel.FK_t_participant_nilai_unsur_kelompok" FromRole="t_kelompok" ToRole="t_participant_nilai_unsur" />
+        </EntityType>
+        <EntityType Name="t_materi">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="nama" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="id_blok" Type="Int32" />
+          <NavigationProperty Name="t_blok" Relationship="SosiometriModel.t_materi_fk" FromRole="t_materi" ToRole="t_blok" />
+          <NavigationProperty Name="t_kelompok" Relationship="SosiometriModel.m_materi_fk" FromRole="t_materi" ToRole="t_kelompok" />
+          <NavigationProperty Name="t_ujian" Relationship="SosiometriModel.t_ujian_fk_1" FromRole="t_materi" ToRole="t_ujian" />
+        </EntityType>
+        <EntityType Name="t_participant">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="username" Type="String" Nullable="false" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="generation" Type="String" MaxLength="999" Unicode="false" FixedLength="false" />
+          <Property Name="participant_name" Type="String" MaxLength="200" Unicode="false" FixedLength="false" />
+          <Property Name="title_ahead" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="title_behind" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="image_url" Type="String" MaxLength="200" Unicode="false" FixedLength="false" />
+          <Property Name="job" Type="String" MaxLength="200" Unicode="false" FixedLength="false" />
+          <Property Name="agency_name" Type="String" MaxLength="200" Unicode="false" FixedLength="false" />
+          <Property Name="agency_address" Type="String" MaxLength="999" Unicode="false" FixedLength="false" />
+          <Property Name="agency_phone_no" Type="String" MaxLength="999" Unicode="false" FixedLength="false" />
+          <Property Name="nip" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="position" Type="String" MaxLength="200" Unicode="false" FixedLength="false" />
+          <Property Name="section" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="rank_position" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="place_of_birth" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="date_of_birth" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="id_card_no" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="address" Type="String" MaxLength="999" Unicode="false" FixedLength="false" />
+          <Property Name="phone_no" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="email" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="gender" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="religion" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="clan" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="status" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="created_by" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="created_date" Type="DateTime" />
+          <Property Name="updated_by" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="updated_date" Type="DateTime" />
+          <NavigationProperty Name="t_participant_angkatan" Relationship="SosiometriModel.t_participant_angkatan_ibfk_2" FromRole="t_participant" ToRole="t_participant_angkatan" />
+          <NavigationProperty Name="t_participant_kelompok" Relationship="SosiometriModel.t_participant_kelompok_fk2" FromRole="t_participant" ToRole="t_participant_kelompok" />
+          <NavigationProperty Name="t_participant_ujian" Relationship="SosiometriModel.t_participant_ujian_fk1" FromRole="t_participant" ToRole="t_participant_ujian" />
+          <NavigationProperty Name="t_participant_nilai" Relationship="SosiometriModel.t_participant_nilai_fk1" FromRole="t_participant" ToRole="t_participant_nilai" />
+          <NavigationProperty Name="t_participant_nilai1" Relationship="SosiometriModel.t_participant_nilai_fk4" FromRole="t_participant" ToRole="t_participant_nilai" />
+          <NavigationProperty Name="t_participant_nilai_kelompok" Relationship="SosiometriModel.FK_t_participant_nilai_kelompok_participant" FromRole="t_participant" ToRole="t_participant_nilai_kelompok" />
+          <NavigationProperty Name="t_participant_nilai_unsur" Relationship="SosiometriModel.FK_t_participant_nilai_unsur_participant" FromRole="t_participant" ToRole="t_participant_nilai_unsur" />
+          </EntityType>
+        <EntityType Name="t_participant_angkatan">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="id_participant" Type="Int32" />
+          <Property Name="id_angkatan" Type="Int32" />
+          <NavigationProperty Name="t_angkatan" Relationship="SosiometriModel.t_participant_angkatan_ibfk_1" FromRole="t_participant_angkatan" ToRole="t_angkatan" />
+          <NavigationProperty Name="t_participant" Relationship="SosiometriModel.t_participant_angkatan_ibfk_2" FromRole="t_participant_angkatan" ToRole="t_participant" />
+        </EntityType>
+        <EntityType Name="t_participant_kelompok">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="id_participant" Type="Int32" />
+          <Property Name="id_kelompok" Type="Int32" />
+          <NavigationProperty Name="t_kelompok" Relationship="SosiometriModel.t_participant_kelompok_fk1" FromRole="t_participant_kelompok" ToRole="t_kelompok" />
+          <NavigationProperty Name="t_participant" Relationship="SosiometriModel.t_participant_kelompok_fk2" FromRole="t_participant_kelompok" ToRole="t_participant" />
+        </EntityType>
+        <EntityType Name="t_participant_ujian">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="id_participant" Type="Int32" />
+          <Property Name="id_ujian" Type="Int32" />
+          <Property Name="status" Type="SByte" />
+          <NavigationProperty Name="t_participant" Relationship="SosiometriModel.t_participant_ujian_fk1" FromRole="t_participant_ujian" ToRole="t_participant" />
+          <NavigationProperty Name="t_ujian" Relationship="SosiometriModel.t_participant_ujian_fk2" FromRole="t_participant_ujian" ToRole="t_ujian" />
+        </EntityType>
+        <EntityType Name="t_sub_unsur">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="nama" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="deskripsi" Type="String" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="id_unsur" Type="Int32" />
+          <NavigationProperty Name="t_unsur" Relationship="SosiometriModel.t_sub_unsur_fk" FromRole="t_sub_unsur" ToRole="t_unsur" />
+          <NavigationProperty Name="t_participant_nilai" Relationship="SosiometriModel.t_participant_nilai_fk5" FromRole="t_sub_unsur" ToRole="t_participant_nilai" />
+        </EntityType>
+        <EntityType Name="t_ujian">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="mulai" Type="DateTime" />
+          <Property Name="selesai" Type="DateTime" />
+          <Property Name="id_materi" Type="Int32" />
+          <Property Name="id_angkatan" Type="Int32" />
+          <NavigationProperty Name="t_angkatan" Relationship="SosiometriModel.t_ujian_fk_2" FromRole="t_ujian" ToRole="t_angkatan" />
+          <NavigationProperty Name="t_materi" Relationship="SosiometriModel.t_ujian_fk_1" FromRole="t_ujian" ToRole="t_materi" />
+          <NavigationProperty Name="t_participant_ujian" Relationship="SosiometriModel.t_participant_ujian_fk2" FromRole="t_ujian" ToRole="t_participant_ujian" />
+          <NavigationProperty Name="t_participant_nilai" Relationship="SosiometriModel.t_participant_nilai_fk2" FromRole="t_ujian" ToRole="t_participant_nilai" />
+          <NavigationProperty Name="t_participant_nilai_unsur" Relationship="SosiometriModel.FK_t_participant_nilai_unsur_ujian" FromRole="t_ujian" ToRole="t_participant_nilai_unsur" />
+        </EntityType>
+        <EntityType Name="t_unsur">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="nama" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="deskripsi" Type="String" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="id_angkatan" Type="Int32" />
+          <NavigationProperty Name="t_angkatan" Relationship="SosiometriModel.t_unsur_fk" FromRole="t_unsur" ToRole="t_angkatan" />
+          <NavigationProperty Name="t_sub_unsur" Relationship="SosiometriModel.t_sub_unsur_fk" FromRole="t_unsur" ToRole="t_sub_unsur" />
+          <Property Type="Int32" Name="bobot" />
+          <NavigationProperty Name="t_participant_nilai" Relationship="SosiometriModel.t_participant_nilai_fk6" FromRole="t_unsur" ToRole="t_participant_nilai" />
+          <NavigationProperty Name="t_participant_nilai_unsur" Relationship="SosiometriModel.FK_t_participant_nilai_unsur_unsur" FromRole="t_unsur" ToRole="t_participant_nilai_unsur" />
+        </EntityType>
+        <EntityType Name="t_user_login">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="username" Type="String" Nullable="false" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="ip_address" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="login_time" Type="DateTime" />
+          <Property Name="logout_time" Type="DateTime" />
+        </EntityType>
+        <Association Name="m_user_role_fk">
+          <End Role="m_role" Type="SosiometriModel.m_role" Multiplicity="1" />
+          <End Role="m_user" Type="SosiometriModel.m_user" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="m_role">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="m_user">
+              <PropertyRef Name="id_role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_angkatan_fk">
+          <End Role="t_angkatan" Type="SosiometriModel.t_angkatan" Multiplicity="0..1" />
+          <End Role="t_kelompok" Type="SosiometriModel.t_kelompok" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_angkatan">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_kelompok">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_blok_fk">
+          <End Role="t_angkatan" Type="SosiometriModel.t_angkatan" Multiplicity="0..1" />
+          <End Role="t_blok" Type="SosiometriModel.t_blok" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_angkatan">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_blok">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_angkatan_ibfk_1">
+          <End Role="t_angkatan" Type="SosiometriModel.t_angkatan" Multiplicity="0..1" />
+          <End Role="t_participant_angkatan" Type="SosiometriModel.t_participant_angkatan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_angkatan">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_angkatan">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_ujian_fk_2">
+          <End Role="t_angkatan" Type="SosiometriModel.t_angkatan" Multiplicity="0..1" />
+          <End Role="t_ujian" Type="SosiometriModel.t_ujian" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_angkatan">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_ujian">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_unsur_fk">
+          <End Role="t_angkatan" Type="SosiometriModel.t_angkatan" Multiplicity="0..1" />
+          <End Role="t_unsur" Type="SosiometriModel.t_unsur" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_angkatan">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_unsur">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_materi_fk">
+          <End Role="t_blok" Type="SosiometriModel.t_blok" Multiplicity="0..1" />
+          <End Role="t_materi" Type="SosiometriModel.t_materi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_blok">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_materi">
+              <PropertyRef Name="id_blok" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="m_materi_fk">
+          <End Role="t_materi" Type="SosiometriModel.t_materi" Multiplicity="0..1" />
+          <End Role="t_kelompok" Type="SosiometriModel.t_kelompok" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_materi">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_kelompok">
+              <PropertyRef Name="id_materi" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_kelompok_fk1">
+          <End Role="t_kelompok" Type="SosiometriModel.t_kelompok" Multiplicity="0..1" />
+          <End Role="t_participant_kelompok" Type="SosiometriModel.t_participant_kelompok" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_kelompok">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_kelompok">
+              <PropertyRef Name="id_kelompok" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_ujian_fk_1">
+          <End Role="t_materi" Type="SosiometriModel.t_materi" Multiplicity="0..1" />
+          <End Role="t_ujian" Type="SosiometriModel.t_ujian" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_materi">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_ujian">
+              <PropertyRef Name="id_materi" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_angkatan_ibfk_2">
+          <End Role="t_participant" Type="SosiometriModel.t_participant" Multiplicity="0..1" />
+          <End Role="t_participant_angkatan" Type="SosiometriModel.t_participant_angkatan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_participant">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_angkatan">
+              <PropertyRef Name="id_participant" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_kelompok_fk2">
+          <End Role="t_participant" Type="SosiometriModel.t_participant" Multiplicity="0..1" />
+          <End Role="t_participant_kelompok" Type="SosiometriModel.t_participant_kelompok" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_participant">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_kelompok">
+              <PropertyRef Name="id_participant" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_ujian_fk1">
+          <End Role="t_participant" Type="SosiometriModel.t_participant" Multiplicity="0..1" />
+          <End Role="t_participant_ujian" Type="SosiometriModel.t_participant_ujian" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_participant">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_ujian">
+              <PropertyRef Name="id_participant" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_ujian_fk2">
+          <End Role="t_ujian" Type="SosiometriModel.t_ujian" Multiplicity="0..1" />
+          <End Role="t_participant_ujian" Type="SosiometriModel.t_participant_ujian" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_ujian">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_ujian">
+              <PropertyRef Name="id_ujian" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_sub_unsur_fk">
+          <End Role="t_unsur" Type="SosiometriModel.t_unsur" Multiplicity="0..1" />
+          <End Role="t_sub_unsur" Type="SosiometriModel.t_sub_unsur" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_unsur">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_sub_unsur">
+              <PropertyRef Name="id_unsur" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="t_bobot">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Type="Int32" Name="id" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="bobot_kelompok_kecil" />
+          <Property Type="Int32" Name="bobot_kelompok_sedang" />
+          <Property Type="Int32" Name="bobot_kelompok_besar" />
+          <Property Type="Int32" Name="id_angkatan" />
+          <NavigationProperty Name="t_angkatan" Relationship="SosiometriModel.t_bobot_fk" FromRole="t_bobot" ToRole="t_angkatan" />
+        </EntityType>
+        <Association Name="t_bobot_fk">
+          <End Type="SosiometriModel.t_angkatan" Role="t_angkatan" Multiplicity="0..1" />
+          <End Type="SosiometriModel.t_bobot" Role="t_bobot" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_angkatan">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_bobot">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="t_log">
+          <Key>
+            <PropertyRef Name="created" />
+          </Key>
+          <Property Type="DateTime" Name="created" Nullable="false" />
+          <Property Type="String" Name="Username" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="log_type" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="Message" MaxLength="65535" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ip_address" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="t_participant_nilai">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Type="Int64" Name="id" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="id_participant" />
+          <Property Type="Int32" Name="id_ujian" />
+          <Property Type="Int32" Name="id_kelompok" />
+          <Property Type="Int32" Name="id_sub_unsur" />
+          <Property Type="Int32" Name="nilai" />
+          <Property Type="Int32" Name="penilai" />
+          <Property Type="DateTime" Name="created_date" />
+          <Property Type="DateTime" Name="updated_date" />
+          <Property Type="Int32" Name="id_angkatan" />
+          <Property Type="Int32" Name="id_unsur" />
+          <NavigationProperty Name="t_angkatan" Relationship="SosiometriModel.t_participant_nilai_fk7" FromRole="t_participant_nilai" ToRole="t_angkatan" />
+          <NavigationProperty Name="t_kelompok" Relationship="SosiometriModel.t_participant_nilai_fk3" FromRole="t_participant_nilai" ToRole="t_kelompok" />
+          <NavigationProperty Name="t_participant" Relationship="SosiometriModel.t_participant_nilai_fk1" FromRole="t_participant_nilai" ToRole="t_participant" />
+          <NavigationProperty Name="t_participant1" Relationship="SosiometriModel.t_participant_nilai_fk4" FromRole="t_participant_nilai" ToRole="t_participant" />
+          <NavigationProperty Name="t_ujian" Relationship="SosiometriModel.t_participant_nilai_fk2" FromRole="t_participant_nilai" ToRole="t_ujian" />
+          <NavigationProperty Name="t_sub_unsur" Relationship="SosiometriModel.t_participant_nilai_fk5" FromRole="t_participant_nilai" ToRole="t_sub_unsur" />
+          <NavigationProperty Name="t_unsur" Relationship="SosiometriModel.t_participant_nilai_fk6" FromRole="t_participant_nilai" ToRole="t_unsur" />
+        </EntityType>
+        <Association Name="t_participant_nilai_fk7">
+          <End Type="SosiometriModel.t_angkatan" Role="t_angkatan" Multiplicity="0..1" />
+          <End Type="SosiometriModel.t_participant_nilai" Role="t_participant_nilai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_angkatan">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_nilai_fk3">
+          <End Type="SosiometriModel.t_kelompok" Role="t_kelompok" Multiplicity="0..1" />
+          <End Type="SosiometriModel.t_participant_nilai" Role="t_participant_nilai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_kelompok">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai">
+              <PropertyRef Name="id_kelompok" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_nilai_fk1">
+          <End Type="SosiometriModel.t_participant" Role="t_participant" Multiplicity="0..1" />
+          <End Type="SosiometriModel.t_participant_nilai" Role="t_participant_nilai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_participant">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai">
+              <PropertyRef Name="id_participant" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_nilai_fk4">
+          <End Type="SosiometriModel.t_participant" Role="t_participant" Multiplicity="0..1" />
+          <End Type="SosiometriModel.t_participant_nilai" Role="t_participant_nilai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_participant">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai">
+              <PropertyRef Name="penilai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_nilai_fk2">
+          <End Type="SosiometriModel.t_ujian" Role="t_ujian" Multiplicity="0..1" />
+          <End Type="SosiometriModel.t_participant_nilai" Role="t_participant_nilai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_ujian">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai">
+              <PropertyRef Name="id_ujian" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_nilai_fk5">
+          <End Type="SosiometriModel.t_sub_unsur" Role="t_sub_unsur" Multiplicity="0..1" />
+          <End Type="SosiometriModel.t_participant_nilai" Role="t_participant_nilai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_sub_unsur">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai">
+              <PropertyRef Name="id_sub_unsur" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="t_participant_nilai_fk6">
+          <End Type="SosiometriModel.t_unsur" Role="t_unsur" Multiplicity="0..1" />
+          <End Type="SosiometriModel.t_participant_nilai" Role="t_participant_nilai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_unsur">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai">
+              <PropertyRef Name="id_unsur" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="t_participant_nilai_kelompok">
+          <Key>
+            <PropertyRef Name="id_participant" />
+            <PropertyRef Name="id_angkatan" />
+            <PropertyRef Name="id_kelompok" />
+          </Key>
+          <Property Type="Int32" Name="id_participant" Nullable="false" />
+          <Property Type="Int32" Name="id_angkatan" Nullable="false" />
+          <Property Type="Int32" Name="id_kelompok" Nullable="false" />
+          <Property Type="Decimal" Name="bobot_kelompok" Nullable="false" />
+          <Property Type="Decimal" Name="jumlah_nilai_sosiometri_unsur" Nullable="false" />
+          <Property Type="Int32" Name="jumlah_unsur" />
+          <Property Type="Decimal" Name="nilai_sosiometri_kelompok" Nullable="false" />
+          <Property Type="String" Name="created_by" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="updated_by" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="created_date" />
+          <Property Type="DateTime" Name="updated_date" />
+          <NavigationProperty Name="t_angkatan" Relationship="SosiometriModel.FK_t_participant_nilai_kelompok_angkatan" FromRole="t_participant_nilai_kelompok" ToRole="t_angkatan" />
+          <NavigationProperty Name="t_kelompok" Relationship="SosiometriModel.FK_t_participant_nilai_kelompok_kelompok" FromRole="t_participant_nilai_kelompok" ToRole="t_kelompok" />
+          <NavigationProperty Name="t_participant" Relationship="SosiometriModel.FK_t_participant_nilai_kelompok_participant" FromRole="t_participant_nilai_kelompok" ToRole="t_participant" />
+        </EntityType>
+        <Association Name="FK_t_participant_nilai_kelompok_angkatan">
+          <End Type="SosiometriModel.t_angkatan" Role="t_angkatan" Multiplicity="1" />
+          <End Type="SosiometriModel.t_participant_nilai_kelompok" Role="t_participant_nilai_kelompok" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_angkatan">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai_kelompok">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_participant_nilai_kelompok_kelompok">
+          <End Type="SosiometriModel.t_kelompok" Role="t_kelompok" Multiplicity="1" />
+          <End Type="SosiometriModel.t_participant_nilai_kelompok" Role="t_participant_nilai_kelompok" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_kelompok">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai_kelompok">
+              <PropertyRef Name="id_kelompok" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_participant_nilai_kelompok_participant">
+          <End Type="SosiometriModel.t_participant" Role="t_participant" Multiplicity="1" />
+          <End Type="SosiometriModel.t_participant_nilai_kelompok" Role="t_participant_nilai_kelompok" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_participant">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai_kelompok">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="t_participant_nilai_unsur">
+          <Key>
+            <PropertyRef Name="id_participant" />
+            <PropertyRef Name="id_ujian" />
+            <PropertyRef Name="id_angkatan" />
+            <PropertyRef Name="id_kelompok" />
+            <PropertyRef Name="id_unsur" />
+          </Key>
+          <Property Type="Int32" Name="id_participant" Nullable="false" />
+          <Property Type="Int32" Name="id_ujian" Nullable="false" />
+          <Property Type="Int32" Name="id_angkatan" Nullable="false" />
+          <Property Type="Int32" Name="id_kelompok" Nullable="false" />
+          <Property Type="Int32" Name="id_unsur" Nullable="false" />
+          <Property Type="Decimal" Name="skor_unsur" Nullable="false" />
+          <Property Type="Decimal" Name="nilai_sosiometri_unsur" Nullable="false" />
+          <Property Type="Decimal" Name="bobot_unsur" Nullable="false" />
+          <Property Type="Int32" Name="jumlah_peserta" Nullable="false" />
+          <Property Type="Int32" Name="nilai1" Nullable="false" />
+          <Property Type="Int32" Name="nilai2" Nullable="false" />
+          <Property Type="Int32" Name="nilai3" Nullable="false" />
+          <Property Type="Int32" Name="nilai4" Nullable="false" />
+          <Property Type="Int32" Name="nilai5" Nullable="false" />
+          <Property Type="Int32" Name="jumlah_sub_unsur" Nullable="false" />
+          <Property Type="String" Name="created_by" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="updated_by" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="created_date" />
+          <Property Type="DateTime" Name="updated_date" />
+          <NavigationProperty Name="t_angkatan" Relationship="SosiometriModel.FK_t_participant_nilai_unsur_angkatan" FromRole="t_participant_nilai_unsur" ToRole="t_angkatan" />
+          <NavigationProperty Name="t_kelompok" Relationship="SosiometriModel.FK_t_participant_nilai_unsur_kelompok" FromRole="t_participant_nilai_unsur" ToRole="t_kelompok" />
+          <NavigationProperty Name="t_participant" Relationship="SosiometriModel.FK_t_participant_nilai_unsur_participant" FromRole="t_participant_nilai_unsur" ToRole="t_participant" />
+          <NavigationProperty Name="t_ujian" Relationship="SosiometriModel.FK_t_participant_nilai_unsur_ujian" FromRole="t_participant_nilai_unsur" ToRole="t_ujian" />
+          <NavigationProperty Name="t_unsur" Relationship="SosiometriModel.FK_t_participant_nilai_unsur_unsur" FromRole="t_participant_nilai_unsur" ToRole="t_unsur" />
+        </EntityType>
+        <Association Name="FK_t_participant_nilai_unsur_angkatan">
+          <End Type="SosiometriModel.t_angkatan" Role="t_angkatan" Multiplicity="1" />
+          <End Type="SosiometriModel.t_participant_nilai_unsur" Role="t_participant_nilai_unsur" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_angkatan">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai_unsur">
+              <PropertyRef Name="id_angkatan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_participant_nilai_unsur_kelompok">
+          <End Type="SosiometriModel.t_kelompok" Role="t_kelompok" Multiplicity="1" />
+          <End Type="SosiometriModel.t_participant_nilai_unsur" Role="t_participant_nilai_unsur" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_kelompok">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai_unsur">
+              <PropertyRef Name="id_kelompok" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_participant_nilai_unsur_participant">
+          <End Type="SosiometriModel.t_participant" Role="t_participant" Multiplicity="1" />
+          <End Type="SosiometriModel.t_participant_nilai_unsur" Role="t_participant_nilai_unsur" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_participant">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai_unsur">
+              <PropertyRef Name="id_participant" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_participant_nilai_unsur_ujian">
+          <End Type="SosiometriModel.t_ujian" Role="t_ujian" Multiplicity="1" />
+          <End Type="SosiometriModel.t_participant_nilai_unsur" Role="t_participant_nilai_unsur" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_ujian">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai_unsur">
+              <PropertyRef Name="id_ujian" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_participant_nilai_unsur_unsur">
+          <End Type="SosiometriModel.t_unsur" Role="t_unsur" Multiplicity="1" />
+          <End Type="SosiometriModel.t_participant_nilai_unsur" Role="t_participant_nilai_unsur" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_unsur">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="t_participant_nilai_unsur">
+              <PropertyRef Name="id_unsur" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="t_news">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Type="Int64" Name="id" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="news_position" />
+          <Property Type="String" Name="title" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="description" MaxLength="5000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="content" MaxLength="65535" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="created_date" />
+          <Property Type="String" Name="created_by" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="updated_date" />
+          <Property Type="String" Name="updated_by" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="SosiometriModelStoreContainer" CdmEntityContainer="SosiometriEntities">
+          <EntitySetMapping Name="m_nilai">
+            <EntityTypeMapping TypeName="SosiometriModel.m_nilai">
+              <MappingFragment StoreEntitySet="m_nilai">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="nama" ColumnName="nama" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="m_role">
+            <EntityTypeMapping TypeName="SosiometriModel.m_role">
+              <MappingFragment StoreEntitySet="m_role">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="role" ColumnName="role" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="m_user">
+            <EntityTypeMapping TypeName="SosiometriModel.m_user">
+              <MappingFragment StoreEntitySet="m_user">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="username" ColumnName="username" />
+                <ScalarProperty Name="id_role" ColumnName="id_role" />
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="place_of_birth" ColumnName="place_of_birth" />
+                <ScalarProperty Name="date_of_birth" ColumnName="date_of_birth" />
+                <ScalarProperty Name="id_card_no" ColumnName="id_card_no" />
+                <ScalarProperty Name="gender" ColumnName="gender" />
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="last_education" ColumnName="last_education" />
+                <ScalarProperty Name="job" ColumnName="job" />
+                <ScalarProperty Name="agency_name" ColumnName="agency_name" />
+                <ScalarProperty Name="phone_no" ColumnName="phone_no" />
+                <ScalarProperty Name="image_url" ColumnName="image_url" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="created_by" ColumnName="created_by" />
+                <ScalarProperty Name="created_date" ColumnName="created_date" />
+                <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+                <ScalarProperty Name="updated_date" ColumnName="updated_date" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_angkatan">
+            <EntityTypeMapping TypeName="SosiometriModel.t_angkatan">
+              <MappingFragment StoreEntitySet="t_angkatan">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="nama" ColumnName="nama" />
+                <ScalarProperty Name="periode_mulai" ColumnName="periode_mulai" />
+                <ScalarProperty Name="periode_selesai" ColumnName="periode_selesai" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_blok">
+            <EntityTypeMapping TypeName="SosiometriModel.t_blok">
+              <MappingFragment StoreEntitySet="t_blok">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="nama" ColumnName="nama" />
+                <ScalarProperty Name="id_angkatan" ColumnName="id_angkatan" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_kelompok">
+            <EntityTypeMapping TypeName="SosiometriModel.t_kelompok">
+              <MappingFragment StoreEntitySet="t_kelompok">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="nama" ColumnName="nama" />
+                <ScalarProperty Name="tipe_kelompok" ColumnName="tipe_kelompok" />
+                <ScalarProperty Name="id_materi" ColumnName="id_materi" />
+                <ScalarProperty Name="id_angkatan" ColumnName="id_angkatan" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_materi">
+            <EntityTypeMapping TypeName="SosiometriModel.t_materi">
+              <MappingFragment StoreEntitySet="t_materi">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="nama" ColumnName="nama" />
+                <ScalarProperty Name="id_blok" ColumnName="id_blok" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_participant">
+            <EntityTypeMapping TypeName="SosiometriModel.t_participant">
+              <MappingFragment StoreEntitySet="t_participant">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="username" ColumnName="username" />
+                <ScalarProperty Name="generation" ColumnName="generation" />
+                <ScalarProperty Name="participant_name" ColumnName="participant_name" />
+                <ScalarProperty Name="title_ahead" ColumnName="title_ahead" />
+                <ScalarProperty Name="title_behind" ColumnName="title_behind" />
+                <ScalarProperty Name="image_url" ColumnName="image_url" />
+                <ScalarProperty Name="job" ColumnName="job" />
+                <ScalarProperty Name="agency_name" ColumnName="agency_name" />
+                <ScalarProperty Name="agency_address" ColumnName="agency_address" />
+                <ScalarProperty Name="agency_phone_no" ColumnName="agency_phone_no" />
+                <ScalarProperty Name="nip" ColumnName="nip" />
+                <ScalarProperty Name="position" ColumnName="position" />
+                <ScalarProperty Name="section" ColumnName="section" />
+                <ScalarProperty Name="rank_position" ColumnName="rank_position" />
+                <ScalarProperty Name="place_of_birth" ColumnName="place_of_birth" />
+                <ScalarProperty Name="date_of_birth" ColumnName="date_of_birth" />
+                <ScalarProperty Name="id_card_no" ColumnName="id_card_no" />
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="phone_no" ColumnName="phone_no" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="gender" ColumnName="gender" />
+                <ScalarProperty Name="religion" ColumnName="religion" />
+                <ScalarProperty Name="clan" ColumnName="clan" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="created_by" ColumnName="created_by" />
+                <ScalarProperty Name="created_date" ColumnName="created_date" />
+                <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+                <ScalarProperty Name="updated_date" ColumnName="updated_date" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_participant_angkatan">
+            <EntityTypeMapping TypeName="SosiometriModel.t_participant_angkatan">
+              <MappingFragment StoreEntitySet="t_participant_angkatan">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="id_participant" ColumnName="id_participant" />
+                <ScalarProperty Name="id_angkatan" ColumnName="id_angkatan" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_participant_kelompok">
+            <EntityTypeMapping TypeName="SosiometriModel.t_participant_kelompok">
+              <MappingFragment StoreEntitySet="t_participant_kelompok">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="id_participant" ColumnName="id_participant" />
+                <ScalarProperty Name="id_kelompok" ColumnName="id_kelompok" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_participant_ujian">
+            <EntityTypeMapping TypeName="SosiometriModel.t_participant_ujian">
+              <MappingFragment StoreEntitySet="t_participant_ujian">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="id_participant" ColumnName="id_participant" />
+                <ScalarProperty Name="id_ujian" ColumnName="id_ujian" />
+                <ScalarProperty Name="status" ColumnName="status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_sub_unsur">
+            <EntityTypeMapping TypeName="SosiometriModel.t_sub_unsur">
+              <MappingFragment StoreEntitySet="t_sub_unsur">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="nama" ColumnName="nama" />
+                <ScalarProperty Name="deskripsi" ColumnName="deskripsi" />
+                <ScalarProperty Name="id_unsur" ColumnName="id_unsur" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_ujian">
+            <EntityTypeMapping TypeName="SosiometriModel.t_ujian">
+              <MappingFragment StoreEntitySet="t_ujian">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="mulai" ColumnName="mulai" />
+                <ScalarProperty Name="selesai" ColumnName="selesai" />
+                <ScalarProperty Name="id_materi" ColumnName="id_materi" />
+                <ScalarProperty Name="id_angkatan" ColumnName="id_angkatan" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_unsur">
+            <EntityTypeMapping TypeName="SosiometriModel.t_unsur">
+              <MappingFragment StoreEntitySet="t_unsur">
+                <ScalarProperty Name="bobot" ColumnName="bobot" />
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="nama" ColumnName="nama" />
+                <ScalarProperty Name="deskripsi" ColumnName="deskripsi" />
+                <ScalarProperty Name="id_angkatan" ColumnName="id_angkatan" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_user_login">
+            <EntityTypeMapping TypeName="SosiometriModel.t_user_login">
+              <MappingFragment StoreEntitySet="t_user_login">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="username" ColumnName="username" />
+                <ScalarProperty Name="ip_address" ColumnName="ip_address" />
+                <ScalarProperty Name="login_time" ColumnName="login_time" />
+                <ScalarProperty Name="logout_time" ColumnName="logout_time" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_bobot">
+            <EntityTypeMapping TypeName="SosiometriModel.t_bobot">
+              <MappingFragment StoreEntitySet="t_bobot">
+                <ScalarProperty Name="id_angkatan" ColumnName="id_angkatan" />
+                <ScalarProperty Name="bobot_kelompok_besar" ColumnName="bobot_kelompok_besar" />
+                <ScalarProperty Name="bobot_kelompok_sedang" ColumnName="bobot_kelompok_sedang" />
+                <ScalarProperty Name="bobot_kelompok_kecil" ColumnName="bobot_kelompok_kecil" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_log">
+            <EntityTypeMapping TypeName="SosiometriModel.t_log">
+              <MappingFragment StoreEntitySet="t_log">
+                <ScalarProperty Name="ip_address" ColumnName="ip_address" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="log_type" ColumnName="log_type" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="created" ColumnName="created" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_participant_nilai">
+            <EntityTypeMapping TypeName="SosiometriModel.t_participant_nilai">
+              <MappingFragment StoreEntitySet="t_participant_nilai">
+                <ScalarProperty Name="id_unsur" ColumnName="id_unsur" />
+                <ScalarProperty Name="id_angkatan" ColumnName="id_angkatan" />
+                <ScalarProperty Name="updated_date" ColumnName="updated_date" />
+                <ScalarProperty Name="created_date" ColumnName="created_date" />
+                <ScalarProperty Name="penilai" ColumnName="penilai" />
+                <ScalarProperty Name="nilai" ColumnName="nilai" />
+                <ScalarProperty Name="id_sub_unsur" ColumnName="id_sub_unsur" />
+                <ScalarProperty Name="id_kelompok" ColumnName="id_kelompok" />
+                <ScalarProperty Name="id_ujian" ColumnName="id_ujian" />
+                <ScalarProperty Name="id_participant" ColumnName="id_participant" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_participant_nilai_kelompok">
+            <EntityTypeMapping TypeName="SosiometriModel.t_participant_nilai_kelompok">
+              <MappingFragment StoreEntitySet="t_participant_nilai_kelompok">
+                <ScalarProperty Name="updated_date" ColumnName="updated_date" />
+                <ScalarProperty Name="created_date" ColumnName="created_date" />
+                <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+                <ScalarProperty Name="created_by" ColumnName="created_by" />
+                <ScalarProperty Name="nilai_sosiometri_kelompok" ColumnName="nilai_sosiometri_kelompok" />
+                <ScalarProperty Name="jumlah_unsur" ColumnName="jumlah_unsur" />
+                <ScalarProperty Name="jumlah_nilai_sosiometri_unsur" ColumnName="jumlah_nilai_sosiometri_unsur" />
+                <ScalarProperty Name="bobot_kelompok" ColumnName="bobot_kelompok" />
+                <ScalarProperty Name="id_kelompok" ColumnName="id_kelompok" />
+                <ScalarProperty Name="id_angkatan" ColumnName="id_angkatan" />
+                <ScalarProperty Name="id_participant" ColumnName="id_participant" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_participant_nilai_unsur">
+            <EntityTypeMapping TypeName="SosiometriModel.t_participant_nilai_unsur">
+              <MappingFragment StoreEntitySet="t_participant_nilai_unsur">
+                <ScalarProperty Name="updated_date" ColumnName="updated_date" />
+                <ScalarProperty Name="created_date" ColumnName="created_date" />
+                <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+                <ScalarProperty Name="created_by" ColumnName="created_by" />
+                <ScalarProperty Name="jumlah_sub_unsur" ColumnName="jumlah_sub_unsur" />
+                <ScalarProperty Name="nilai5" ColumnName="nilai5" />
+                <ScalarProperty Name="nilai4" ColumnName="nilai4" />
+                <ScalarProperty Name="nilai3" ColumnName="nilai3" />
+                <ScalarProperty Name="nilai2" ColumnName="nilai2" />
+                <ScalarProperty Name="nilai1" ColumnName="nilai1" />
+                <ScalarProperty Name="jumlah_peserta" ColumnName="jumlah_peserta" />
+                <ScalarProperty Name="bobot_unsur" ColumnName="bobot_unsur" />
+                <ScalarProperty Name="nilai_sosiometri_unsur" ColumnName="nilai_sosiometri_unsur" />
+                <ScalarProperty Name="skor_unsur" ColumnName="skor_unsur" />
+                <ScalarProperty Name="id_unsur" ColumnName="id_unsur" />
+                <ScalarProperty Name="id_kelompok" ColumnName="id_kelompok" />
+                <ScalarProperty Name="id_angkatan" ColumnName="id_angkatan" />
+                <ScalarProperty Name="id_ujian" ColumnName="id_ujian" />
+                <ScalarProperty Name="id_participant" ColumnName="id_participant" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_news">
+            <EntityTypeMapping TypeName="SosiometriModel.t_news">
+              <MappingFragment StoreEntitySet="t_news">
+                <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+                <ScalarProperty Name="updated_date" ColumnName="updated_date" />
+                <ScalarProperty Name="created_by" ColumnName="created_by" />
+                <ScalarProperty Name="created_date" ColumnName="created_date" />
+                <ScalarProperty Name="content" ColumnName="content" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="news_position" ColumnName="news_position" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

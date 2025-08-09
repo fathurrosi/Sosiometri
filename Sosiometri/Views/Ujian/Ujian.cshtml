@@ -1,0 +1,138 @@
+﻿@model Sosiometri.ViewModels.Ujian
+
+@{
+    ViewBag.Title = "Ujian";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>Data Kelompok</h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-dashboard"></i>Home</a></li>
+        <li><a href="@Url.Action("Index")">Angkatan</a></li>
+        <li><a href="@Url.Action("Blok", new { angkatanId = @ViewBag.materi.t_blok.t_angkatan.id })">Blok</a></li>
+        <li><a href="@Url.Action("Materi", new { blokId = @ViewBag.materi.t_blok.id })">Materi</a></li>
+        <li class="active">Kelompok</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content">
+    <!-- Default box -->
+    <div class="box">
+        <div class="box-header with-border">
+            <h3 class="box-title">Update Jadwal Ujian</h3>
+        </div>
+        <div class="box-body">
+            <div class="row m-b-sm">
+                <div class="col-sm-12">
+                    <table class="table">
+                        <tr>
+                            <td style="border: none; font-weight: bold; width: 150px;">Angkatan </td>
+                            <td style="border: none; font-weight: bold; width: 20px">:</td>
+                            <td style="border: none">@ViewBag.materi.t_blok.t_angkatan.nama</td>
+                        </tr>
+                        <tr>
+                            <td style="border: none; font-weight: bold;">Blok </td>
+                            <td style="border: none; font-weight: bold;">:</td>
+                            <td style="border: none">@ViewBag.materi.t_blok.nama</td>
+                        </tr>
+                        <tr>
+                            <td style="border: none; font-weight: bold;">Materi </td>
+                            <td style="border: none; font-weight: bold;">:</td>
+                            <td style="border: none">@ViewBag.materi.nama</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="row m-b-sm">
+                <div class="col-sm-12">
+                    
+                    @using (Html.BeginForm(null, null, new { materiId = @ViewBag.materi.id }, FormMethod.Post, new { @class = "form-horizontal" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                    
+                        @Html.ValidationSummary(true)
+                        
+                        @Html.HiddenFor(model => model.id)         
+                        @Html.HiddenFor(model => model.id_materi) 
+                        @Html.HiddenFor(model => model.id_angkatan) 
+                        
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Mulai, new { @class = "col-sm-2 control-label" })
+                            <div class="col-sm-2">
+
+                                @Html.TextBoxFor(model => model.Mulai, @Sosiometri.Util.Utilities.FORMAT_DATE, new { @class = "form-control pull-right date-picker" })
+                                @Html.ValidationMessageFor(model => model.Mulai)
+                            </div>
+                        </div>
+                        <div class="form-group">
+
+                            @Html.LabelFor(model => model.JamMulai, new { @class = "col-sm-2 control-label" })
+                            <div class="col-sm-2">
+                                <div class="input-group bootstrap-timepicker timepicker">
+                                    @*<input id="timepicker1" type="text" class="form-control input-small">*@
+                                    @Html.TextBoxFor(model => model.JamMulai, @Sosiometri.Util.Utilities.FORMAT_DATE, new { ID = "timepicker1", @class = "form-control input-small" })
+                                    <span class="input-group-addon"><i class="glyphicon glyphicon-time"></i></span>
+                                </div>
+                                @Html.ValidationMessageFor(model => model.JamSelesai)
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Selesai, new { @class = "col-sm-2 control-label" })
+                            <div class="col-sm-2">
+                                @Html.TextBoxFor(model => model.Selesai, @Sosiometri.Util.Utilities.FORMAT_DATE, new { @class = "form-control pull-right date-picker" })
+                                @Html.ValidationMessageFor(model => model.Selesai)
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.JamSelesai, new { @class = "col-sm-2 control-label" })
+                            <div class="col-sm-2">
+                                <div class="input-group bootstrap-timepicker timepicker">
+                                    @Html.TextBoxFor(model => model.JamSelesai, @Sosiometri.Util.Utilities.FORMAT_DATE, new { ID = "timepicker2", @class = "form-control input-small" })
+                                    <span class="input-group-addon"><i class="glyphicon glyphicon-time"></i></span>
+                                </div>
+                                @Html.ValidationMessageFor(model => model.JamSelesai)
+                            </div>
+                        </div>
+                    
+                        <div class="form-group">
+                            <div class="col-sm-2"></div>
+                            <div class="col-sm-10">
+                                <button class="btn btn-success"><i class="fa fa-save"></i>&nbsp;&nbsp;Simpan</button>
+                            </div>
+                        </div>                        
+                    }
+
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div>
+                        <a href="@Url.Action("Materi", new { blokId = @ViewBag.materi.t_blok.id })"><i class="fa fa-reply"></i>&nbsp;&nbsp;Kembali</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /.box-body -->
+    </div>
+    <!-- /.box -->
+</section>
+<!-- /.content -->
+
+
+<!--
+ section Scripts
+{
+    <script>
+        $(function () {
+            //Your code
+            $('#myalertError').hide();
+        });
+
+    </script>
+}
+
+-->

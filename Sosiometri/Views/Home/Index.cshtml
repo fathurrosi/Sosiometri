@@ -1,0 +1,61 @@
+﻿@model IEnumerable<Sosiometri.Models.t_news>
+
+@{
+    ViewBag.Title = "Home Page";
+
+    var news1 = Model.Where(t => t.news_position == 1).OrderByDescending(t => t.created_date).OrderByDescending(t => t.updated_date).FirstOrDefault();
+    var news2 = Model.Where(t => t.news_position == 2).OrderByDescending(t => t.created_date).OrderByDescending(t => t.updated_date).FirstOrDefault();
+    var news3 = Model.Where(t => t.news_position == 3).OrderByDescending(t => t.created_date).OrderByDescending(t => t.updated_date).FirstOrDefault();
+    var news4 = Model.Where(t => t.news_position == 4).OrderByDescending(t => t.created_date).OrderByDescending(t => t.updated_date).FirstOrDefault();
+}
+
+<!-- Main jumbotron for a primary marketing message or call to action -->
+@*<div class="jumbotron">*@
+@*<marquee behavior="scroll" direction="left" >HTML scrolling text... </marquee>*@
+
+@if (news1 != null)
+{
+    <div class="container">
+        <h2>@news1.title</h2>
+        <h5>@string.Format("{0: ddd, dd MMMM yyyy HH:mm:ss }", news1.created_date)</h5>
+        <p>@news1.description</p>
+        <p><a class="btn btn-default" href="@Url.Action("News", "Home", new { id = news1.id })" role="button">View details &raquo;</a></p>
+
+    </div>
+}
+@*</div>*@
+
+
+<div class="container">
+    <!-- Example row of columns -->
+    <div class="row">
+        @if (news2 != null)
+        {
+            <div class="col-md-4">
+                <h2>@news2.title</h2>
+                <h5>@string.Format("{0: ddd, dd MMMM yyyy HH:mm:ss }", news2.created_date)</h5>
+                <p>@news2.description</p>
+                <p><a class="btn btn-default" href="@Url.Action("News", "Home", new { id = news2.id })" role="button">View details &raquo;</a></p>
+            </div>
+        }
+        @if (news3 != null)
+        {
+            <div class="col-md-4">
+                <h2>@news3.title</h2>
+                <h5>@string.Format("{0: ddd, dd MMMM yyyy HH:mm:ss }", news3.created_date)</h5>
+                <p>@news3.description</p>
+                <p><a class="btn btn-default" href="@Url.Action("News", "Home", new { id = news3.id })" role="button">View details &raquo;</a></p>
+            </div>
+        }
+
+        @if (news4 != null)
+        {
+            <div class="col-md-4">
+                <h2>@news4.title</h2>
+                <h5>@string.Format("{0: ddd, dd MMMM yyyy HH:mm:ss }", news4.created_date)</h5>
+                <p>@news4.description</p>
+                <p><a class="btn btn-default" href="@Url.Action("News", "Home", new { id = news4.id })" role="button">View details &raquo;</a></p>
+            </div>
+        }
+    </div>
+</div>

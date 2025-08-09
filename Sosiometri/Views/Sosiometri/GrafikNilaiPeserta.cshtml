@@ -1,0 +1,57 @@
+﻿@{
+    ViewBag.Title = "Grafik Nilai Peserta";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="box-header with-border">
+    <h3 class="box-title">Nilai Per Orang</h3>
+
+</div>
+
+<div id="chartdiv"></div>
+<!-- /.box -->
+
+<!-- /.content -->
+@section Scripts
+{
+
+    <script type="text/javascript">
+
+        $(function () {
+            /* Chart code */
+            // Themes begin
+            am4core.useTheme(am4themes_animated);
+            // Themes end
+
+            // Create chart instance
+            var chart = am4core.create("chartdiv", am4charts.XYChart);
+            
+            chart.scrollbarX = new am4core.Scrollbar();
+            chart.exporting.menu = new am4core.ExportMenu();
+            
+            // Add data
+            chart.data = @Html.Raw(ViewBag.DataBarCharts)
+            // Create axes
+            var categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis());
+            //categoryAxis.title.text = "Nama Peserta";
+            
+            categoryAxis.dataFields.category = "Nama";
+            categoryAxis.renderer.grid.template.location = 0;            
+            categoryAxis.renderer.labels.template.rotation = 90;
+            categoryAxis.renderer.minGridDistance = 10;
+            var valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
+
+            // Create series
+            var series = chart.series.push(new am4charts.ColumnSeries());            
+            series.dataFields.valueY = "Nilai";
+            series.dataFields.categoryX = "Nama";
+            series.name = "Nilai";
+            series.columns.template.tooltipText = "{categoryX}: [bold]{valueY}[/]";
+            series.columns.template.fillOpacity = .8;
+
+            var columnTemplate = series.columns.template;
+            columnTemplate.strokeWidth = 2;
+            columnTemplate.strokeOpacity = 1;
+        });
+    </script>
+}

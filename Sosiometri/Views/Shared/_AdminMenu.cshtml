@@ -1,0 +1,51 @@
+﻿@*<li class="treeview">
+    <a href="#">
+        <i class="fa fa-dashboard"></i><span>Dashboard</span>
+        <span class="pull-right-container">
+            <i class="fa fa-angle-left pull-right"></i>
+        </span>
+    </a>
+    <ul class="treeview-menu">
+        <li><a href="../../index.html"><i class="fa fa-caret-right"></i>Dashboard v1</a></li>
+        <li><a href="../../index2.html"><i class="fa fa-caret-right"></i>Dashboard v2</a></li>
+    </ul>
+</li>*@
+<li class="treeview">
+    <a href="#">
+        <i class="fa fa-flickr"></i><span>Pengaturan</span>
+        <span class="pull-right-container">
+            <i class="fa fa-angle-left pull-right"></i>
+        </span>
+    </a>
+    <ul class="treeview-menu">
+        <li><a href="@Url.Action("Index", "Peserta")"><i class="fa fa-caret-right"></i>Peserta</a></li>
+        <li><a href="@Url.Action("Index", "Angkatan")"><i class="fa fa-caret-right"></i>Angkatan</a></li>
+        <li><a href="@Url.Action("Index", "Kelompok")"><i class="fa fa-caret-right"></i>Kelompok</a></li>
+        <li><a href="@Url.Action("Index", "Ujian")"><i class="fa fa-caret-right"></i>jadwal sosiometri</a></li>
+        <li><a href="@Url.Action("Index", "Unsur")"><i class="fa fa-caret-right"></i>Unsur</a></li>
+        <li><a href="@Url.Action("Index", "Bobot")"><i class="fa fa-caret-right"></i>Bobot</a></li>
+    </ul>
+</li>
+<li class="treeview">
+    <a href="#">
+        <i class="fa fa-cog"></i><span>Konfigurasi</span>
+        <span class="pull-right-container">
+            <i class="fa fa-angle-left pull-right"></i>
+        </span></a>
+    <ul class="treeview-menu">
+        <li><a href="@Url.Action("Index", "User")"><i class="fa fa-caret-right"></i>Pengguna</a></li>
+        <li><a href="@Url.Action("List", "Home")"><i class="fa fa-caret-right"></i>News</a></li>
+    </ul>
+</li>
+<li class="treeview">
+    <a href="#">
+        <i class="fa fa-flickr"></i><span>Laporan</span>
+        <span class="pull-right-container">
+            <i class="fa fa-angle-left pull-right"></i>
+        </span>
+    </a>
+    <ul class="treeview-menu">
+        <li><a href="@Url.Action("Angkatan", "Sosiometri")"><i class="fa fa-caret-right"></i>Laporan Nilai</a></li>
+    </ul>
+</li>
+<li><a href="https://adminlte.io/docs"><i class="fa fa-book"></i><span>Documentation</span></a></li>

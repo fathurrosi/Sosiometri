@@ -1,0 +1,253 @@
+﻿@model Sosiometri.ViewModels.PesertaEdit
+
+@{
+    ViewBag.Title = "View Peserta";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    List<SelectListItem> listItemGenders = new List<SelectListItem>();
+    listItemGenders.Add(new SelectListItem
+    {
+        Text = "Laki-Laki",
+        Value = "LAKI-LAKI"
+    });
+    listItemGenders.Add(new SelectListItem
+    {
+        Text = "Perempuan",
+        Value = "PEREMPUAN"
+    });
+
+    List<SelectListItem> listItemStatus = new List<SelectListItem>();
+    listItemStatus.Add(new SelectListItem
+    {
+        Text = "Aktif",
+        Value = "Aktif"
+    });
+    listItemStatus.Add(new SelectListItem
+    {
+        Text = "Tidak Aktif",
+        Value = "Tidak"
+    });    
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>Data Peserta</h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-dashboard"></i>Home</a></li>
+        <li class="active">Peserta</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content">
+    <!-- Default box -->
+    <div class="box">
+        <div class="box-header with-border">
+            <h3 class="box-title">Details Data Peserta</h3>
+        </div>
+        <div class="box-body">
+            <div class="form-horizontal">
+                <div class="display-label">
+                    @Html.DisplayNameFor(model => model.username)
+                </div>
+
+                @Html.HiddenFor(model => model.id)
+                @Html.HiddenFor(model => model.username)
+                @Html.HiddenFor(model => model.generation)
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.participant_name, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-6">
+                        @Html.TextBoxFor(model => model.participant_name, new { @readonly = "readonly", @class = "form-control", placeholder = "Nama Peserta" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.title_ahead, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-6">
+                        @Html.TextBoxFor(model => model.title_ahead, new { @readonly = "readonly", @class = "form-control", placeholder = "Titel Belakang" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.title_behind, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-6">
+                        @Html.TextBoxFor(model => model.title_behind, new { @readonly = "readonly", @class = "form-control", placeholder = "Titel Depan" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.image_url, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-6">
+                        @Html.TextBoxFor(model => model.image_url, new { @readonly = "readonly", @class = "form-control", placeholder = "Url" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.job, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-6">
+                        @Html.TextBoxFor(model => model.job, new { @readonly = "readonly", @class = "form-control", placeholder = "Pekerjaan" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.agency_name, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-6">
+                        @Html.TextBoxFor(model => model.agency_name, new { @readonly = "readonly", @class = "form-control", placeholder = "Nama Agensi" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.agency_address, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-6">
+                        @Html.TextBoxFor(model => model.agency_address, new { @readonly = "readonly", @class = "form-control", placeholder = "Alamat Agensi" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.agency_phone_no, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-6">
+                        @Html.TextBoxFor(model => model.agency_phone_no, new { @readonly = "readonly", @class = "form-control", placeholder = "No.Telp. Agensi" })
+
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.nip, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-6">
+                        @Html.TextBoxFor(model => model.nip, new { @readonly = "readonly", @class = "form-control", placeholder = "NIP" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.POSITION, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-6">
+                        @Html.TextBoxFor(model => model.POSITION, new { @readonly = "readonly", @class = "form-control", placeholder = "Posisi" })
+
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.section, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-6">
+                        @Html.TextBoxFor(model => model.section, new { @readonly = "readonly", @class = "form-control", placeholder = "Seksi" })
+
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.rank_position, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-6">
+                        @Html.TextBoxFor(model => model.rank_position, new { @readonly = "readonly", @class = "form-control", placeholder = "Rank Posisi" })
+
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.place_of_birth, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-6">
+                        @Html.TextBoxFor(model => model.place_of_birth, new { @readonly = "readonly", @class = "form-control", placeholder = "Tempat Lahir" })
+
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.date_of_birth, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-2">
+                        @Html.TextBoxFor(model => model.date_of_birth, @Sosiometri.Util.Utilities.FORMAT_DATE, new { @readonly = "readonly", @class = "form-control pull-right date-picker" })
+                        @*@Html.TextBoxFor(model => model.date_of_birth, new { @class = "form-control", placeholder = "Tanggal Lahir" })*@
+
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.id_card_no, new { @class = "col-sm-2 control-label" })
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(model => model.id_card_no, new { @readonly = "readonly", @class = "form-control", placeholder = "No.KTP" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.address, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-6">
+                        @Html.TextAreaFor(model => model.address, new { @readonly = "readonly", @class = "form-control", placeholder = "Alamat" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.phone_no, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-6">
+                        @Html.TextBoxFor(model => model.phone_no, new { @readonly = "readonly", @class = "form-control", placeholder = "No.Telp" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.email, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(model => model.email, new { @readonly = "readonly", type = "email", placeholder = "email@mail.com", @class = "form-control" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.gender, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-2">
+                        @* @Html.TextBoxFor(model => model.gender, new { @class = "form-control", placeholder = "Jenis Kelamin" })*@
+                        @Html.DropDownListFor(model => model.gender, listItemGenders, null, new { @readonly = "readonly", @class = "form-control" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.religion, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(model => model.religion, new { @readonly = "readonly", @class = "form-control", placeholder = "Agama" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.clan, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-6">
+                        @Html.TextBoxFor(model => model.clan, new { @readonly = "readonly", @class = "form-control", placeholder = "Klan" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.STATUS, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-2">
+                        @*       @Html.TextBoxFor(model => model.STATUS, new { @class = "form-control", placeholder = "Status" })*@
+                        @Html.DropDownListFor(model => model.STATUS, listItemStatus, null, new { @readonly = "readonly", @class = "form-control" })
+
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <a class="text-success" href="@Url.Action("Edit", new { id = Model.id })" data-toggle="tooltip" title="Ubah"><i class="fa fa-pencil"></i>Edit</a>&nbsp;&nbsp;|
+                <a href="@Url.Action("Index")"><i class="fa fa-reply"></i>&nbsp;&nbsp;Kembali</a>
+            </div>
+        </div>
+        <!-- /.box-body -->
+    </div>
+    <!-- /.box -->
+</section>
+<!-- /.content -->

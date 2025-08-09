@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="1737d6271e6f4db69ec103d236a43061" Name="Diagram1" ZoomLevel="77">
+        <EntityTypeShape EntityType="SosiometriModel.m_nilai" Width="1.5" PointX="9.75" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="SosiometriModel.m_role" Width="1.5" PointX="0.75" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SosiometriModel.m_user" Width="1.5" PointX="3" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SosiometriModel.t_angkatan" Width="1.5" PointX="0.75" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="SosiometriModel.t_blok" Width="1.5" PointX="3" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SosiometriModel.t_kelompok" Width="1.5" PointX="10.5" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SosiometriModel.t_materi" Width="1.5" PointX="5.25" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SosiometriModel.t_participant" Width="1.5" PointX="7.5" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SosiometriModel.t_participant_angkatan" Width="2.875" PointX="3" PointY="13.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SosiometriModel.t_participant_kelompok" Width="2.625" PointX="12.75" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SosiometriModel.t_participant_ujian" Width="2.5" PointX="10.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SosiometriModel.t_sub_unsur" Width="1.5" PointX="5.25" PointY="19.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SosiometriModel.t_ujian" Width="3.625" PointX="8" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SosiometriModel.t_unsur" Width="1.5" PointX="3" PointY="19" IsExpanded="true" />
+        <EntityTypeShape EntityType="SosiometriModel.t_user_login" Width="1.5" PointX="11.75" PointY="1" IsExpanded="true" />
+        <AssociationConnector Association="SosiometriModel.m_user_role_fk" ManuallyRouted="false" />
+        <AssociationConnector Association="SosiometriModel.t_angkatan_fk" ManuallyRouted="false" />
+        <AssociationConnector Association="SosiometriModel.t_blok_fk" ManuallyRouted="false" />
+        <AssociationConnector Association="SosiometriModel.t_participant_angkatan_ibfk_1" ManuallyRouted="false" />
+        <AssociationConnector Association="SosiometriModel.t_ujian_fk_2" ManuallyRouted="false" />
+        <AssociationConnector Association="SosiometriModel.t_unsur_fk" ManuallyRouted="false" />
+        <AssociationConnector Association="SosiometriModel.t_materi_fk" ManuallyRouted="false" />
+        <AssociationConnector Association="SosiometriModel.m_materi_fk" ManuallyRouted="false" />
+        <AssociationConnector Association="SosiometriModel.t_participant_kelompok_fk1" ManuallyRouted="false" />
+        <AssociationConnector Association="SosiometriModel.t_ujian_fk_1" ManuallyRouted="false" />
+        <AssociationConnector Association="SosiometriModel.t_participant_angkatan_ibfk_2" ManuallyRouted="false" />
+        <AssociationConnector Association="SosiometriModel.t_participant_kelompok_fk2" ManuallyRouted="false" />
+        <AssociationConnector Association="SosiometriModel.t_participant_ujian_fk1" ManuallyRouted="false" />
+        <AssociationConnector Association="SosiometriModel.t_participant_ujian_fk2" ManuallyRouted="false" />
+        <AssociationConnector Association="SosiometriModel.t_sub_unsur_fk" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="SosiometriModel.t_bobot" Width="2.5" PointX="9.25" PointY="20.875" />
+        <AssociationConnector Association="SosiometriModel.t_bobot_fk" />
+        <EntityTypeShape EntityType="SosiometriModel.t_log" Width="1.5" PointX="3.8313025626499684" PointY="2.8409916920778304" />
+        <EntityTypeShape EntityType="SosiometriModel.t_participant_nilai" Width="3.125" PointX="5.75" PointY="2.25" />
+        <AssociationConnector Association="SosiometriModel.t_participant_nilai_fk7" />
+        <AssociationConnector Association="SosiometriModel.t_participant_nilai_fk3" />
+        <AssociationConnector Association="SosiometriModel.t_participant_nilai_fk1" />
+        <AssociationConnector Association="SosiometriModel.t_participant_nilai_fk4" />
+        <AssociationConnector Association="SosiometriModel.t_participant_nilai_fk2" />
+        <AssociationConnector Association="SosiometriModel.t_participant_nilai_fk5" />
+        <AssociationConnector Association="SosiometriModel.t_participant_nilai_fk6" />
+        <EntityTypeShape EntityType="SosiometriModel.t_participant_nilai_kelompok" Width="1.5" PointX="0.24957095470725138" PointY="1.8844138392640342" />
+        <AssociationConnector Association="SosiometriModel.FK_t_participant_nilai_kelompok_angkatan" />
+        <AssociationConnector Association="SosiometriModel.FK_t_participant_nilai_kelompok_kelompok" />
+        <AssociationConnector Association="SosiometriModel.FK_t_participant_nilai_kelompok_participant" />
+        <EntityTypeShape EntityType="SosiometriModel.t_participant_nilai_unsur" Width="1.5" PointX="5.3685308198298" PointY="20.016002530239522" />
+        <AssociationConnector Association="SosiometriModel.FK_t_participant_nilai_unsur_angkatan" />
+        <AssociationConnector Association="SosiometriModel.FK_t_participant_nilai_unsur_kelompok" />
+        <AssociationConnector Association="SosiometriModel.FK_t_participant_nilai_unsur_participant" />
+        <AssociationConnector Association="SosiometriModel.FK_t_participant_nilai_unsur_ujian" />
+        <AssociationConnector Association="SosiometriModel.FK_t_participant_nilai_unsur_unsur" />
+        <EntityTypeShape EntityType="SosiometriModel.t_news" Width="1.5" PointX="10.692610423403146" PointY="6.7938132317707938" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
